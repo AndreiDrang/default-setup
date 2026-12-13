@@ -35,6 +35,7 @@ Copy each file to its live location (`mkdir -p` the parent dir first):
 | `omo/extensions/`                     | `~/.omo/agent/extensions/`                        |
 | `vibe/config.toml`                    | `~/.vibe/config.toml`                             |
 | `vibe/skills/`                        | `~/.vibe/skills/`                                 |
+| `extra-skills/`                       | в `.agents/skills/` нужного проекта               |
 | `bash/pane-title.sh`                  | append to `~/.bashrc`                             |
 
 What each piece does:
@@ -82,6 +83,9 @@ What each piece does:
 - **`vibe/skills/`** — all 8 skills vendored from `~/.vibe/skills/`:
   `agents-sdk`, `cloudflare`, `commit`, `durable-objects`, `kami` (symlink to
   `~/.agents/skills/kami`), `security-audit`, `workers-best-practices`, `wrangler`.
+- **`extra-skills/`** — доп. скиллы, не привязанные к конкретному агенту
+  (сейчас: `okf-knowledge`, база знаний ОКФ; идентичен `pi/skills/okf-knowledge`).
+  При необходимости копируются в `.agents/skills/` нужного проекта.
 - **`bash/pane-title.sh`** — dynamic zellij pane titles: while a command runs the pane
   title shows the command, at the prompt it shows `user@host: cwd`. Zellij renders this
   in pane frames and collapsed/stacked pane lines. Precedence: manual rename

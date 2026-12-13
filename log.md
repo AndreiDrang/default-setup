@@ -27,6 +27,9 @@
   and the `opencode` source-detection branch from the live `tokenjuice.js`
   extensions of pi and omo (mirrored into `pi/extensions/` and
   `omo/extensions/`).
+- `extra-skills/` (new): хранилище доп. скиллов, не привязанных к агенту;
+  первым скопирован `okf-knowledge` из `.agents/skills/okf-knowledge`
+  проекта tbel (идентичен `pi/skills/okf-knowledge`).
 
 ## 2026-12-07
 

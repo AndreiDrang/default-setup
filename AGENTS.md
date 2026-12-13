@@ -33,6 +33,8 @@ When live configs have changed and the backup must catch up:
    - omo no longer has `models.json` (its successor `models-store.json` is a
      self-refreshing model-catalog cache — not backed up) and no custom
      `hard-planner*` skills; don't re-add `omo/models.json` or `omo/skills/`.
+   - `extra-skills/` is a manual stash of extra skills, not synced from any
+     live location — add or remove skills there directly.
 2. `pi/mcp-adapter.json` (live: `~/.pi/agent/mcp-adapter.json`),
    `omo/mcp-adapter.json` (live: `~/.omo/agent/mcp-adapter.json`) and
    `vibe/config.toml` (live: `~/.vibe/config.toml`): **never** `cp`
@@ -47,8 +49,9 @@ When live configs have changed and the backup must catch up:
 ## Mandatory: fill the change log (config changes only)
 
 Record an entry in `log.md` **only when the stored config data changes** —
-anything under `alacritty/`, `zellij/`, `vibe/`, `pi/`, or `omo/` (including
-version bumps that also touch the version table in `README.md`).
+anything under `alacritty/`, `zellij/`, `vibe/`, `pi/`, `omo/`, or
+`extra-skills/` (including version bumps that also touch the version table in
+`README.md`).
 
 Do **not** log changes to `README.md` prose, `AGENTS.md`, `log.md` itself,
 or any other non-config files — those need no changelog entry.
