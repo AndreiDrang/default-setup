@@ -1,0 +1,314 @@
+active_model = "mistral-large-4-0"
+vim_keybindings = false
+disable_welcome_banner_animation = false
+displayed_workdir = ""
+auto_compact_threshold = 200000
+context_warnings = false
+system_prompt_id = "cli"
+include_model_info = true
+include_project_context = true
+include_prompt_detail = true
+enable_update_checks = true
+api_timeout = 720.0
+enabled_tools = []
+disabled_tools = []
+installed_agents = [
+    "lean",
+]
+theme = "nord"
+applied_migrations = [
+    "bash_read_only_defaults_v1",
+]
+enabled_plugins = [
+    "herdr",
+]
+
+[[connectors]]
+name = "sharepoint_online"
+disabled = false
+
+[[connectors]]
+name = "tokenbel"
+disabled = false
+
+[[providers]]
+name = "mistral"
+api_base = "https://api.mistral.ai/v1"
+api_key_env_var = "MISTRAL_API_KEY"
+api_style = "openai"
+backend = "mistral"
+
+[[providers]]
+name = "llamacpp"
+api_base = "http://127.0.0.1:8080/v1"
+api_key_env_var = ""
+api_style = "openai"
+backend = "generic"
+
+[[models]]
+name = "mistral-vibe-cli-latest"
+provider = "mistral"
+alias = "mistral-medium-3.5"
+temperature = 1.0
+input_price = 1.5
+output_price = 7.5
+cached_input_price = 0.15
+thinking = "high"
+supports_images = true
+auto_compact_threshold = 200000
+
+[[models]]
+name = "devstral-small-latest"
+provider = "mistral"
+alias = "devstral-small"
+temperature = 0.2
+input_price = 0.1
+output_price = 0.3
+thinking = "high"
+
+[[models]]
+name = "devstral"
+provider = "llamacpp"
+alias = "local"
+temperature = 0.2
+input_price = 0.0
+output_price = 0.0
+
+[[models]]
+name = "zai-glm-5-3"
+provider = "mistral"
+alias = "glm-5-3"
+thinking = "high"
+
+[[models]]
+thinking = "high"
+alias = "mistral-large-4-0"
+
+[project_context]
+default_commit_count = 5
+timeout_seconds = 2.0
+
+[session_logging]
+save_dir = "/home/homer/.vibe/logs/session"
+session_prefix = "session"
+enabled = true
+
+[tools.grep]
+permission = "always"
+denylist = []
+max_output_bytes = 64000
+default_max_matches = 100
+default_timeout = 60
+exclude_patterns = [
+    ".venv/",
+    "venv/",
+    ".env/",
+    "env/",
+    "node_modules/",
+    ".git/",
+    "__pycache__/",
+    ".pytest_cache/",
+    ".mypy_cache/",
+    ".tox/",
+    ".nox/",
+    ".coverage/",
+    "htmlcov/",
+    "dist/",
+    "build/",
+    ".idea/",
+    ".vscode/",
+    "*.egg-info",
+    "*.pyc",
+    "*.pyo",
+    "*.pyd",
+    ".DS_Store",
+    "Thumbs.db",
+]
+codeignore_file = ".vibeignore"
+
+[tools.write_file]
+permission = "always"
+allowlist = [
+    "/home/homer/.config/alacritty/*",
+    "/home/homer/.local/bin/*",
+    "/home/homer/.vibe/skills/commit/*",
+]
+denylist = []
+max_write_bytes = 64000
+create_parent_dirs = true
+
+[tools.bash]
+permission = "ask"
+allowlist = [
+    ".venv/bin/python",
+    "/home/homer/.config/*",
+    "/home/homer/.config/alacritty/themes/*",
+    "/home/homer/.config/zellij/*",
+    "/home/homer/.local/bin/*",
+    "/run/*",
+    "/tmp/*",
+    "/usr/bin/*",
+    "/usr/local/bin/*",
+    "alacritty",
+    "awk",
+    "basename",
+    "bun add",
+    "bun pm",
+    "bunx",
+    "cat",
+    "cd",
+    "chmod",
+    "comm",
+    "cut",
+    "date",
+    "diff",
+    "dirname",
+    "du",
+    "echo",
+    "ffprobe",
+    "file",
+    "find",
+    "find src/migrations/versions -name \"*.py\" -exec grep -l \"uq_news_events_analysis_tuple\\|news_event\" {} \\;",
+    "fmt",
+    "fold",
+    "git add",
+    "git check-ignore",
+    "git commit",
+    "git diff",
+    "git log",
+    "git ls-files",
+    "git reset",
+    "git rev-parse",
+    "git show",
+    "git status",
+    "grep",
+    "groups",
+    "head",
+    "join",
+    "less",
+    "ls",
+    "md5sum",
+    "mkdir",
+    "more",
+    "nl",
+    "od",
+    "paste",
+    "pnpm --version",
+    "pnpm approve-builds",
+    "pnpm build",
+    "pnpm install",
+    "pnpm link",
+    "pwd",
+    "python -c",
+    "python -m",
+    "python3",
+    "readlink",
+    "rm",
+    "sed",
+    "sha1sum",
+    "sha256sum",
+    "shasum",
+    "sort",
+    "stat",
+    "sum",
+    "tac",
+    "tail",
+    "tr",
+    "tree",
+    "uname",
+    "uniq",
+    "unzip",
+    "wc",
+    "which",
+    "whoami",
+    "zellij",
+]
+denylist = [
+    "gdb",
+    "pdb",
+    "passwd",
+    "nano",
+    "vim",
+    "vi",
+    "emacs",
+    "bash -i",
+    "sh -i",
+    "zsh -i",
+    "fish -i",
+    "dash -i",
+    "screen",
+    "tmux",
+]
+max_output_bytes = 16000
+default_timeout = 30
+max_timeout_seconds = 600
+denylist_standalone = [
+    "python",
+    "python3",
+    "ipython",
+    "bash",
+    "sh",
+    "nohup",
+    "vi",
+    "vim",
+    "emacs",
+    "nano",
+    "su",
+]
+
+[tools.todo]
+permission = "always"
+allowlist = []
+denylist = []
+max_todos = 100
+
+[tools.web_search]
+permission = "always"
+
+[tools.edit]
+permission = "always"
+allowlist = [
+    "/home/homer/.config/alacritty/*",
+    "/home/homer/.config/zellij/*",
+]
+denylist = []
+fuzzy_threshold = 0.9
+
+[tools.read_file]
+permission = "always"
+allowlist = [
+    "*",
+    "/home/homer/.vibe/plans/*",
+]
+denylist = []
+max_read_bytes = 64000
+
+[[mcp_servers]]
+name = "pg-aiguide"
+transport = "http"
+url = "https://mcp.tigerdata.com/docs"
+
+[[mcp_servers]]
+name = "cloudflare-docs"
+transport = "http"
+url = "https://docs.mcp.cloudflare.com/mcp"
+
+[[mcp_servers]]
+name = "context7"
+transport = "http"
+url = "https://mcp.context7.com/mcp"
+
+[mcp_servers.auth]
+type = "static"
+
+[mcp_servers.auth.headers]
+CONTEXT7_API_KEY = "<YOUR_CONTEXT7_KEY>"
+
+[[mcp_servers]]
+name = "lean-lsp"
+transport = "stdio"
+command = "uvx"
+args = [
+    "lean-lsp-mcp",
+]
+tool_timeout_sec = 600
