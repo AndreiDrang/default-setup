@@ -1,23 +1,25 @@
 # AGENTS.md — instructions for coding agents working on this repo
 
 This repo is a backup of the personal terminal + AI-CLI stack
-(Alacritty + Zellij + pi coding agent + omo agent). Follow these rules when asked to
-update, refresh, or extend it.
+(Alacritty + Zellij + vibe + pi coding agent + omo agent). Follow these rules when
+asked to update, refresh, or extend it.
 
 ## Restoring (context — don't do this on request here)
 
 - Install the stack: `sudo apt install alacritty zellij` (or zellij from its
-  [official releases](https://github.com/zellij-org/zellij/releases)); pi via npm
+  [official releases](https://github.com/zellij-org/zellij/releases)); vibe via its
+  official installer (binary at `~/.local/bin/vibe`); pi via npm
   (`@earendil-works/pi-coding-agent`); omo via bun (`bun add -g omo-ai`).
 - Copy each stored config to its live location per the table in `README.md`,
-  fill in the sanitized tokens in `pi/mcp-adapter.json` and
-  `omo/mcp-adapter.json`, and re-login each MCP provider in both agents.
+  fill in the sanitized tokens in `vibe/config.toml`, `pi/mcp-adapter.json` and
+  `omo/mcp-adapter.json`, and re-login each MCP provider in each agent.
 
 ## Upgrading / refreshing the repo data
 
 When live configs have changed and the backup must catch up:
 
-1. `cp` the live configs over the repo copies:
+1. `cp` the live configs over the repo copies (for directories, mirror with
+   `rsync -a --delete` so files removed live also disappear from the repo):
    - `~/.config/alacritty/alacritty.toml` → `alacritty/alacritty.toml`
    - `~/.config/alacritty/themes/kanagawa_wave.toml` → `alacritty/themes/kanagawa_wave.toml`
    - `~/.config/zellij/config.kdl` → `zellij/config.kdl`
@@ -26,15 +28,17 @@ When live configs have changed and the backup must catch up:
    - `~/.pi/agent/skills/` → `pi/skills/`
    - `~/.omo/agent/settings.json` → `omo/settings.json`
    - `~/.omo/agent/extensions/` → `omo/extensions/`
-   - `~/.omo/agent/models.json` → `omo/models.json`
-   - `~/.omo/agent/skills/hard-planner*/` → `omo/skills/` (custom skills
-     only; the rest of `~/.omo/agent/skills/` is gist-fetched and not backed up)
-2. `pi/mcp-adapter.json` (live: `~/.pi/agent/mcp-adapter.json`) and
-   `omo/mcp-adapter.json` (live: `~/.omo/agent/mcp-adapter.json`): **never** `cp`
+   - `~/.vibe/config.toml` → `vibe/config.toml`
+   - `~/.vibe/skills/` → `vibe/skills/`
+   - omo no longer has `models.json` (its successor `models-store.json` is a
+     self-refreshing model-catalog cache — not backed up) and no custom
+     `hard-planner*` skills; don't re-add `omo/models.json` or `omo/skills/`.
+2. `pi/mcp-adapter.json` (live: `~/.pi/agent/mcp-adapter.json`),
+   `omo/mcp-adapter.json` (live: `~/.omo/agent/mcp-adapter.json`) and
+   `vibe/config.toml` (live: `~/.vibe/config.toml`): **never** `cp`
    the raw live files. Diff them manually and re-sanitize secrets — tokens must
    appear only as `Bearer <YOUR_ZAI_API_TOKEN>` and `<YOUR_CONTEXT7_KEY>`
-   placeholders. Re-check `omo/models.json` for auth headers/secrets on every
-   refresh (currently clean — localhost sleeve proxy routing only).
+   placeholders.
 3. If a component version changed, update the version table in `README.md`.
 4. Never commit secrets, `auth.json`, sessions, or other state files.
 5. Verify after any restore/refresh: `zellij setup --check` and
@@ -43,8 +47,8 @@ When live configs have changed and the backup must catch up:
 ## Mandatory: fill the change log (config changes only)
 
 Record an entry in `log.md` **only when the stored config data changes** —
-anything under `alacritty/`, `zellij/`, `pi/`, or `omo/` (including version bumps
-that also touch the version table in `README.md`).
+anything under `alacritty/`, `zellij/`, `vibe/`, `pi/`, or `omo/` (including
+version bumps that also touch the version table in `README.md`).
 
 Do **not** log changes to `README.md` prose, `AGENTS.md`, `log.md` itself,
 or any other non-config files — those need no changelog entry.

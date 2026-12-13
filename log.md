@@ -1,5 +1,108 @@
 # Changelog
 
+## 2026-12-13
+
+- Synced `pi/` and `omo/` from live and added the new `vibe/` module; version
+  table updated (zellij 0.45.1 → 0.46.1, pi 1.3.0 → 1.10.0,
+  omo 5.1.33/senpi 2026.10.13 → 5.1.108/senpi 2026.12.12, vibe 3.2.3 added).
+- `pi/settings.json`: changelog marker bumped to 1.10.0, default model now
+  `zai/glm-5.4`, new `extensionChangelogVersions` / `radiusIntroShown` state.
+- `omo/settings.json`: default model now `glm-5.4`, all four subagent overrides
+  moved to `anthropic/claude-haiku-5-5`, new `extensionChangelogVersions`.
+- `pi/mcp-adapter.json`: now 12 servers — added `lighthouse`, `railway`,
+  `radius`; dropped `osgrep` and `drawio` (both removed live). Secrets
+  re-sanitized to placeholders.
+- `omo/mcp-adapter.json`: now 12 servers — added `lighthouse` (was live-only
+  since 2026-12-07); secrets re-sanitized.
+- `pi/skills/`: added `use-railway` (now 11 skills vendored).
+- `omo/extensions/`: restored `diff.js`, `files.js`, `prompt-url-widget.js`,
+  `tps.js` — they are still present live, and the repo mirrors live via
+  `rsync -a --delete`. `rtk.ts` stays removed (gone live too).
+- `vibe/` (new module): `vibe/config.toml` from `~/.vibe/config.toml` with
+  `CONTEXT7_API_KEY` sanitized to `<YOUR_CONTEXT7_KEY>`; `vibe/skills/` mirrors
+  `~/.vibe/skills/` (8 skills, `kami` kept as a symlink).
+- Removed opencode completely: the binary/config were already gone from the
+  system; now also dropped the `opencode-ai`/`opencode-studio-server` bash
+  allowlist entries from `~/.vibe/config.toml` (hence from `vibe/config.toml`)
+  and the `opencode` source-detection branch from the live `tokenjuice.js`
+  extensions of pi and omo (mirrored into `pi/extensions/` and
+  `omo/extensions/`).
+
+## 2026-12-07
+
+- `pi/mcp-adapter.json`: dropped the `drawio` server (`npx -y @drawio/mcp`) —
+  removed live from `~/.pi/agent/mcp-adapter.json` along with its npx install
+  (`~/.npm/_npx`), the npm download-cache entries and `~/.cache/drawio-mcp/`;
+  the template now lists 9 servers (live has 10 — `lighthouse` is still
+  live-only, not yet synced here).
+- `omo/mcp-adapter.json`: dropped the same `drawio` server, removed live from
+  `~/.omo/agent/mcp-adapter.json` as well; the template now lists 11 servers
+  (live has 12 — `lighthouse` still live-only here too).
+
+## 2026-12-03
+
+- `pi/settings.json`: `subagents.agentOverrides.researcher.model` changed from
+  `zai/glm-5.2` to `zai/glm-5.3-flash` — the pi `researcher` subagent now runs on
+  GLM 5.3 Flash. Live `~/.pi/agent/settings.json` updated the same way
+  (from `anthropic/claude-haiku-5-5`; backup kept at
+  `~/.pi/agent/settings.json.bak-pre-researcher-5.3-flash`).
+- `pi/settings.json`: re-pinned all subagent roles — `scout`, `worker`,
+  `researcher` now `zai/glm-5.3-flash`; `reviewer`, `oracle`, `delegate`,
+  `evidence-auditor` pinned to `zai/glm-5.4`. Live
+  `~/.pi/agent/settings.json` updated identically (scout/worker/oracle were
+  `anthropic/claude-haiku-5-5`; reviewer/evidence-auditor/delegate were
+  previously unpinned).
+
+## 2026-10-15
+
+Refreshed `pi/` and `omo/` from live configs (pi 1.0.4 → 1.3.0, omo 5.1.21 →
+5.1.33 / senpi 2026.10.13; version table updated to match):
+
+- `pi/settings.json`: added `"hideThinkingBlock": true`; changelog marker
+  bumped to 1.3.0.
+- `pi/extensions/`: added new `rtk.ts` (rewrites bash commands through `rtk`
+  for token savings) alongside `herdr-agent-state.ts` / `tokenjuice.js`.
+- `pi/skills/`: unchanged (already in sync).
+- `pi/mcp-adapter.json`: dropped `osgrep` server (removed live); now 10
+  servers.
+- `omo/settings.json`: added `"hideThinkingBlock": true`; transient state
+  keys dropped as live no longer stores them (`lastChangelogVersion`,
+  `changelogSeen`, `tipsHistory`, `modelThinkingLevels`,
+  `modelLastOnThinkingLevels`).
+- `omo/extensions/`: unchanged (already in sync).
+- `omo/mcp-adapter.json`: unchanged — still structurally identical to live
+  (12 servers, incl. `lean-lsp` + `osgrep`); placeholders re-verified.
+- `README.md`: server counts and `pi/extensions` description updated
+  alongside the version bump.
+
+## 2026-10-07
+
+Refreshed `pi/` and `omo/` from live configs (pi 0.99.1 → 1.0.4, omo 5.1.1 →
+5.1.21 / senpi 2026.10.10-3; version table updated to match):
+
+- `pi/settings.json`: added `"extensions": ["-builtin:mcp"]` (builtin MCP
+  client disabled in favor of the pi-mcp-adapter package); changelog marker
+  bumped to 1.0.4.
+- `pi/mcp-adapter.json`: re-sanitized from live — added `highcharts` server
+  and `lifecycle: "lazy"` on `fff`; now 11 servers.
+- `pi/extensions/`, `pi/skills/`: unchanged (already in sync).
+- `omo/settings.json`: default model switched to `zai/glm-5.3`, fallback
+  chains bumped (`gpt-6-luna`, `gpt-6-sol`, `zai/glm-5.3-flash` thinking
+  level), `-builtin:mcp` extension added, tips-history grown.
+- `omo/extensions/`: mirrored live — removed `rtk.ts`, `diff.js`, `tps.js`,
+  `files.js`, `prompt-url-widget.js`; `herdr-agent-state.ts` bumped v8 → v9
+  (Windows-path support). Now only `herdr-agent-state.ts` + `tokenjuice.js`.
+- `omo/mcp-adapter.json`: re-sanitized from live — dropped `claude-code`
+  import and `codedeebee`; added `settings` block (`toolPrefix`,
+  `idleTimeout`, `directTools`), `lifecycle: "lazy"` everywhere, and
+  `drawio`, `codegraph`, `zread`, `lean-lsp`, `highcharts`; now 12 servers.
+- Removed `omo/models.json` (obsolete — omo moved off the local sleeve
+  proxy; its successor `models-store.json` is a regenerable catalog cache,
+  not backed up) and `omo/skills/` (custom `hard-planner*` skills no longer
+  exist live).
+- `README.md`/`AGENTS.md` updated for the removed files and new server
+  counts (prose/path docs only).
+
 ## 2026-09-29
 
 - Added new `omo/` module — backup of the omo agent config (omo `5.1.1`,
