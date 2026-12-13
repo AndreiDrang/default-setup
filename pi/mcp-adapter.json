@@ -39,21 +39,6 @@
         "Authorization": "Bearer <YOUR_ZAI_API_TOKEN>"
       }
     },
-    "osgrep": {
-      "command": "osgrep",
-      "args": [
-        "mcp"
-      ],
-      "lifecycle": "lazy"
-    },
-    "drawio": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "@drawio/mcp"
-      ],
-      "lifecycle": "lazy"
-    },
     "codegraph": {
       "command": "codegraph",
       "args": [
@@ -73,6 +58,33 @@
     "fff": {
       "command": "fff-mcp",
       "args": [],
+      "lifecycle": "lazy"
+    },
+    "highcharts": {
+      "url": "https://mcp.highcharts.ai/developers/mcp",
+      "auth": false,
+      "lifecycle": "lazy"
+    },
+    "lighthouse": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@danielsogl/lighthouse-mcp@latest"
+      ],
+      "lifecycle": "lazy"
+    },
+    "railway": {
+      "command": "railway",
+      "args": [
+        "mcp"
+      ],
+      "lifecycle": "lazy"
+    },
+    "radius": {
+      "url": "https://radius.pi.dev/mcp",
+      "auth": {
+        "provider": "radius"
+      },
       "lifecycle": "lazy"
     }
   }

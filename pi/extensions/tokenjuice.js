@@ -1869,9 +1869,6 @@ function normalizeArtifactSource(value) {
   if (source.startsWith("openwebui") || source.startsWith("open-webui")) {
     return "openwebui";
   }
-  if (source.startsWith("opencode") || source.startsWith("open-code")) {
-    return "opencode";
-  }
   if (source.startsWith("pi")) {
     return "pi";
   }
