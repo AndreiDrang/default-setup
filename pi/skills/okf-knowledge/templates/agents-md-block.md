@@ -1,8 +1,9 @@
 <!--
 Canonical managed block for <repository-root>/AGENTS.md, delimited by the
-markers below. This repository-adapted block is the canonical one here (the
-repository established it before the skill's generic text): keep it byte-stable
-so `okf_validate.py --check-agents-md` passes.
+markers below. `<bundle>` is replaced with the bundle path relative to
+<repository-root> (e.g. `okf` or `services/api/okf`) when the block is written;
+`okf_validate.py --check-agents-md` applies the same substitution and compares
+the result whitespace-insensitively, so keep the text otherwise stable.
 
 Update rules:
 - Both markers present → replace only the content between them.
@@ -16,7 +17,7 @@ Update rules:
 
 ## Open Knowledge Format (OKF)
 
-- Before changing a documented domain, read `okf/index.md` and its relevant concepts. Update OKF for material changes to rules, workflows, APIs, schemas, boundaries or operational playbooks.
-- For bundle edits follow `okf/AGENTS.md` and `.agents/skills/okf-knowledge/SKILL.md`: preserve concept IDs and validate citations, links, indexes and the change log.
+- Before changing a documented domain, read `<bundle>/index.md` and its relevant concepts. Update the bundle for material changes to rules, workflows, APIs, schemas, boundaries or operational playbooks.
+- For bundle edits use the `okf-knowledge` skill: preserve concept IDs and validate citations, links, indexes and the change log.
 
 <!-- okf-knowledge:end -->

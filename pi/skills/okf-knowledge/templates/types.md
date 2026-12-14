@@ -1,22 +1,23 @@
-# Concept types used in this repository's bundle
+# Concept types
 
 There is no central OKF type registry; the `type` value is free text. The
-table below lists the types the current `okf/` bundle actually uses, the body
-sections that fit each, and one real file as the canonical example. Pick the
-row that matches the concept you are writing; if none fits, invent a short
-descriptive type (never reuse a similar one for a different responsibility).
+table below lists commonly useful types, the body sections that fit each, and
+an illustrative Concept ID. Pick the row that matches the concept you are
+writing; if none fits, invent a short descriptive type (never reuse a similar
+one for a different responsibility). When the target bundle already exists,
+reuse the `type` values it already uses.
 
-| `type` value | Use for | Recommended body sections | Real example in `okf/` |
-|---|---|---|---|
-| `Business Domain` | A subject area (emissions, portfolios, …) | Overview, Key entities, Rules that apply, Relationships | `okf/domains/emissions.md` |
-| `Glossary Term` | One domain term | Short definition paragraph + links | `okf/glossary/token.md` |
-| `Business Rule`, `Rule`, `Validation Rule`, `Retrieval Rule`, `Permission Rule`, `Display Rule` | One constraint / gating / scoring / presentation rule | Current Behavior, Rules, Exceptions, Relationships | `okf/rules/emission-status-transitions.md`, `okf/rules/news-event-dedup.md` |
-| `Workflow` | An end-to-end flow | Trigger, Preconditions, Steps, Outcomes, Failure handling | `okf/workflows/notification-fanout.md`, `okf/workflows/portfolio-report-import.md` |
-| `Calculation` | Financial math | Formula, Inputs, Edge cases, Precision, Relationships | `okf/calculations/portfolio-valuation-and-twr.md`, `okf/calculations/yield-to-maturity.md` |
-| `Data Contract` | Schema / payload invariant shared across layers | Contract, Fields, Invariants, Consumers | `okf/data-contracts/instrument-polymorphic-hierarchy.md` |
-| `Integration` | An external boundary (Telegram, Cloudflare, OAuth, …) | Contract, Auth, Payloads, Failure modes | `okf/integrations/telegram-bot.md`, `okf/integrations/cloudflare-queues.md` |
-| `Architectural Layer`, `Service`, `API Surface` | System structure / request pipeline / presentation surface | Overview, Current behavior, Ordering / layering rules | `okf/architecture/request-pipeline.md`, `okf/api-surface/json-api-and-ssr.md` |
-| `Reference`, `Runbook` | Meta documentation, operating playbooks | Whatever fits; keep it navigable | `okf/AGENTS.md` |
+| `type` value                                                                                    | Use for                                                                           | Recommended body sections                                 | Example Concept ID                                         |
+| ----------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- | --------------------------------------------------------- | ---------------------------------------------------------- |
+| `Business Domain`                                                                               | A subject area of the product                                                     | Overview, Key entities, Rules that apply, Relationships   | `domains/<domain>`                                         |
+| `Glossary Term`                                                                                 | One domain term                                                                   | Short definition paragraph + links                        | `glossary/<term>`                                          |
+| `Business Rule`, `Rule`, `Validation Rule`, `Retrieval Rule`, `Permission Rule`, `Display Rule` | One constraint / gating / scoring / presentation rule                             | Current Behavior, Rules, Exceptions, Relationships        | `rules/<status-transitions>`, `rules/<dedup-rule>`         |
+| `Workflow`                                                                                      | An end-to-end flow                                                                | Trigger, Preconditions, Steps, Outcomes, Failure handling | `workflows/<import-flow>`, `workflows/<notification-flow>` |
+| `Calculation`                                                                                   | Formulas and derived metrics                                                      | Formula, Inputs, Edge cases, Precision, Relationships     | `calculations/<metric>`                                    |
+| `Data Contract`                                                                                 | Schema / payload invariant shared across layers                                   | Contract, Fields, Invariants, Consumers                   | `data-contracts/<entity-hierarchy>`                        |
+| `Integration`                                                                                   | An external boundary (messaging, queues, identity providers, third-party APIs, …) | Contract, Auth, Payloads, Failure modes                   | `integrations/<external-system>`                           |
+| `Architectural Layer`, `Service`, `API Surface`                                                 | System structure / request pipeline / presentation surface                        | Overview, Current behavior, Ordering / layering rules     | `architecture/<request-pipeline>`, `api-surface/<surface>` |
+| `Reference`, `Runbook`                                                                          | Meta documentation, operating playbooks                                           | Whatever fits; keep it navigable                          | `AGENTS` (bundle conventions guide)                        |
 
 Granularity rules (apply before choosing a type):
 

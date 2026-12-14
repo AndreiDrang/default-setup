@@ -2,8 +2,8 @@
 """Shared helpers for the okf-knowledge scripts.
 
 Stdlib-only. Uses PyYAML when available, otherwise falls back to a minimal
-parser that covers the OKF frontmatter subset (flat keys, scalars, inline
-and block lists) actually used in this repository's bundles.
+parser that covers the OKF frontmatter subset this skill produces (flat
+keys, scalars, inline and block lists).
 """
 
 from __future__ import annotations

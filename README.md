@@ -79,8 +79,9 @@ What each piece does:
   `agents-sdk`, `cloudflare`, `commit`, `durable-objects`, `kami` (symlink to
   `~/.agents/skills/kami`), `security-audit`, `workers-best-practices`, `wrangler`.
 - **`extra-skills/`** — доп. скиллы, не привязанные к конкретному агенту
-  (сейчас: `okf-knowledge` v0.1.0 из проекта tbel, база знаний ОКФ — `SKILL.md` +
-  `references/`, `templates/`, `scripts/`; идентичен `pi/skills/okf-knowledge`).
+  (сейчас: `okf-knowledge` v0.2.0 из проекта tbel, база знаний ОКФ — `SKILL.md` +
+  `references/`, `templates/`, `scripts/`; проектно-независимая версия без путей и
+  примеров tbel; идентичен `pi/skills/okf-knowledge`).
   При необходимости копируются в `.agents/skills/` нужного проекта.
 - **`bash/pane-title.sh`** — dynamic zellij pane titles: while a command runs the pane
   title shows the command, at the prompt it shows `user@host: cwd`. Zellij renders this

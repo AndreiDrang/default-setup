@@ -2,8 +2,8 @@
 """Validate an OKF bundle: Level 1 conformance + Level 2 producer checks.
 
 Usage:
-    python .agents/skills/okf-knowledge/scripts/okf_validate.py \
-        --bundle okf --repo-root . [--check-agents-md] [--max-log-lines 1000]
+    python <skill-dir>/scripts/okf_validate.py \
+        --bundle <bundle> --repo-root . [--check-agents-md] [--max-log-lines 1000]
 
 Exit code 0 = no failures (warnings allowed), 1 = at least one FAIL.
 See references/checklist.md for the full checklist and which rows are
@@ -110,8 +110,8 @@ def check_links(bundle: Path, report: Report) -> None:
                 report.fail(f"{rel}:{lineno}: broken link -> {target}")
                 continue
             if not is_inside(bundle, resolved):
-                # Intentional reference to a file outside the bundle, e.g.
-                # ../../ARCHITECTURE.md from okf/architecture/index.md.
+                # Intentional reference to a repository file outside the
+                # bundle, e.g. a top-level architecture document.
                 report.warn(f"{rel}:{lineno}: external repo link -> {target}")
                 continue
             if resolved.resolve() == path.resolve():
@@ -154,13 +154,13 @@ def check_source_paths(
             if (repo_root / src).exists() or (scope_root / src).exists():
                 report.ok()
             elif (repo_root / src.split("/")[0]).exists():
-                # Top-level directory is part of this repo but the file is not:
-                # a genuinely stale source path.
+                # The top-level directory exists in the repository but the
+                # file does not: a genuinely stale source path.
                 report.fail(f"{rel}: source_paths entry does not exist: {src}")
             else:
-                # References into a sibling checkout that is not part of
-                # this repository.
-                report.warn(f"{rel}: source_paths outside repo (sibling checkout?): {src}")
+                # The first path segment is unknown here: most likely a file
+                # owned by another repository, which cannot be verified.
+                report.warn(f"{rel}: source_paths outside repo (another repository?): {src}")
 
 
 def check_indexes(bundle: Path, report: Report) -> None:
@@ -175,8 +175,8 @@ def check_indexes(bundle: Path, report: Report) -> None:
             linked.add(str(resolved.relative_to(bundle_resolved)))
         files, dirs = immediate_children(bundle, index.parent)
         if index == bundle_resolved / "index.md":
-            # The bundle-root AGENTS.md is the conventions guide itself and is
-            # intentionally not listed in the root index.
+            # An optional bundle-root AGENTS.md is the bundle's conventions
+            # guide for agents and need not be listed in the root index.
             files = [f for f in files if f.name != "AGENTS.md"]
         for child in files:
             if str(child.relative_to(bundle_resolved)) in linked:
@@ -195,17 +195,17 @@ def check_indexes(bundle: Path, report: Report) -> None:
                 )
 
 
-def check_log(bundle: Path, max_lines: int, report: Report) -> None:
+def check_log(bundle: Path, repo_root: Path, max_lines: int, report: Report) -> None:
     log = bundle / "log.md"
     if not log.is_file():
-        report.warn("log.md is missing (optional under OKF v0.1, expected here)")
+        report.warn("log.md is missing (optional under OKF v0.1, expected by this skill)")
         return
     lines = log.read_text(encoding="utf-8").splitlines()
     if len(lines) > max_lines:
         report.fail(
             f"log.md has {len(lines)} lines (> {max_lines}); run "
-            "scripts/okf_prune_log.py --log okf/log.md to prune the oldest "
-            "date sections and refresh the header note"
+            f"scripts/okf_prune_log.py --log {bundle_rel(bundle, repo_root)}/log.md "
+            "to prune the oldest date sections and refresh the header note"
         )
     else:
         report.ok()
@@ -228,7 +228,15 @@ def check_log(bundle: Path, max_lines: int, report: Report) -> None:
         report.ok()
 
 
-def check_agents_md(repo_root: Path, report: Report) -> None:
+def bundle_rel(bundle: Path, repo_root: Path) -> str:
+    """Bundle path relative to the repository root (absolute when outside)."""
+    try:
+        return bundle.relative_to(repo_root).as_posix()
+    except ValueError:
+        return bundle.as_posix()
+
+
+def check_agents_md(bundle: Path, repo_root: Path, report: Report) -> None:
     agents_md = repo_root / "AGENTS.md"
     if not agents_md.is_file():
         report.warn("root AGENTS.md not present; managed block skipped")
@@ -245,6 +253,7 @@ def check_agents_md(repo_root: Path, report: Report) -> None:
     block = text.split("<!-- okf-knowledge:start -->")[1].split("<!-- okf-knowledge:end -->")[0]
     template = (SKILL_DIR / "templates" / "agents-md-block.md").read_text(encoding="utf-8")
     expected = template.split("<!-- okf-knowledge:start -->")[1].split("<!-- okf-knowledge:end -->")[0]
+    expected = expected.replace("<bundle>", bundle_rel(bundle, repo_root))
     if re.sub(r"\s+", " ", block).strip() != re.sub(r"\s+", " ", expected).strip():
         report.fail("AGENTS.md: managed block does not match templates/agents-md-block.md")
     else:
@@ -253,7 +262,7 @@ def check_agents_md(repo_root: Path, report: Report) -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--bundle", type=Path, required=True, help="path to the okf/ bundle")
+    parser.add_argument("--bundle", type=Path, required=True, help="path to the bundle directory (<scope-root>/okf)")
     parser.add_argument("--repo-root", type=Path, default=Path("."), help="repository root for source_paths and AGENTS.md")
     parser.add_argument("--check-agents-md", action="store_true", help="also validate the managed block in <repo-root>/AGENTS.md")
     parser.add_argument("--max-log-lines", type=int, default=LOG_MAX_LINES)
@@ -272,9 +281,9 @@ def main() -> int:
     check_duplicate_resources(frontmatters, bundle, report)
     check_source_paths(frontmatters, bundle, repo_root, report)
     check_indexes(bundle, report)
-    check_log(bundle, args.max_log_lines, report)
+    check_log(bundle, repo_root, args.max_log_lines, report)
     if args.check_agents_md:
-        check_agents_md(repo_root, report)
+        check_agents_md(bundle, repo_root, report)
 
     shown = report.warnings[:30]
     for warning in shown:

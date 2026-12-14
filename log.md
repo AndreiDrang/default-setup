@@ -32,6 +32,19 @@
   `auto_compact_threshold = 500000` on the `mistral-large-4-0` model, which the copy
   had missed. Copy re-verified identical to live except the `<YOUR_CONTEXT7_KEY>`
   placeholder.
+- `extra-skills/okf-knowledge/`, live `~/.pi/agent/skills/okf-knowledge/` and
+  `pi/skills/okf-knowledge/`: v0.1.0 → v0.2.0, re-imported from the tbel project,
+  where the fix was made. v0.1.0 still carried that project everywhere (tbel =
+  TokenBel): the anatomy of its real `okf/` bundle, `src/tbel/…` example paths, a
+  "Real example in okf/" column, "this repository's adapted block", and script
+  commands hard-coded to `.agents/skills/okf-knowledge/scripts/…`, which only
+  resolves when the skill is installed inside a project (the caveat noted above no
+  longer applies). v0.2.0 is project-agnostic: placeholders (`<skill-dir>`,
+  `<bundle>`, `<scope-root>`), an illustrative bundle layout and concept types, a
+  generic managed AGENTS.md block with `<bundle>` substituted on write; no tbel
+  mentions remain. All three copies are byte-identical to tbel's copy. Verified:
+  scripts parse and run; `--check-agents-md` passes with the block written for the
+  real bundle path.
 
 ## 2026-12-13
 
