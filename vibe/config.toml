@@ -83,6 +83,7 @@ thinking = "high"
 [[models]]
 thinking = "high"
 alias = "mistral-large-4-0"
+auto_compact_threshold = 500000
 
 [project_context]
 default_commit_count = 5
@@ -129,7 +130,6 @@ codeignore_file = ".vibeignore"
 [tools.write_file]
 permission = "always"
 allowlist = [
-    "/home/homer/.config/alacritty/*",
     "/home/homer/.local/bin/*",
     "/home/homer/.vibe/skills/commit/*",
 ]
@@ -142,14 +142,12 @@ permission = "ask"
 allowlist = [
     ".venv/bin/python",
     "/home/homer/.config/*",
-    "/home/homer/.config/alacritty/themes/*",
     "/home/homer/.config/zellij/*",
     "/home/homer/.local/bin/*",
     "/run/*",
     "/tmp/*",
     "/usr/bin/*",
     "/usr/local/bin/*",
-    "alacritty",
     "awk",
     "basename",
     "bun add",
@@ -268,7 +266,6 @@ permission = "always"
 [tools.edit]
 permission = "always"
 allowlist = [
-    "/home/homer/.config/alacritty/*",
     "/home/homer/.config/zellij/*",
 ]
 denylist = []

@@ -1,5 +1,38 @@
 # Changelog
 
+## 2026-12-14
+
+- `extra-skills/okf-knowledge/`: upgraded v0.0.2 → v0.1.0 from the tbel project
+  (`.agents/skills/okf-knowledge/`). The monolithic 36 KB `SKILL.md` is now a
+  10 KB `SKILL.md` plus `references/` (`bundle-anatomy.md`, `checklist.md`,
+  `conformance.md`), `templates/` (6 files: concept, types, root/directory
+  indexes, log, AGENTS.md block) and `scripts/` (`okf_validate.py`,
+  `okf_new_concept.py`, `okf_prune_log.py`, shared `_okf_common.py` + README —
+  stdlib-only CLI tools). Mirrored with `rsync -a --delete`, excluding
+  `scripts/__pycache__/`.
+- Global pi skill upgraded the same way: live `~/.pi/agent/skills/okf-knowledge/`
+  overwritten with the `extra-skills/okf-knowledge/` copy (v0.0.2 → v0.1.0), then
+  `pi/skills/` re-synced from live (`rsync -a --delete`; no other drift), so the
+  `extra-skills/`, live and `pi/skills/` copies are identical again. Caveat: the
+  skill's bash examples hardcode `.agents/skills/okf-knowledge/scripts/…`; used as
+  a global skill, resolve `scripts/…` against `~/.pi/agent/skills/okf-knowledge/`.
+- Dropped Alacritty from the stack after migrating to Zellij's own terminal
+  (`zellij terminal`, the "Terminal Workspace" launcher): the `alacritty/` module
+  (`alacritty.toml` + `themes/kanagawa_wave.toml`) is removed; `README.md` (title,
+  version table — Alacritty and Theme rows —, stored-configs table, module notes,
+  verify command) and `AGENTS.md` (stack description, install, refresh list, verify
+  command, changelog scope) no longer mention it. Alacritty itself is still
+  installed and configured on the machine — only the backup was dropped (old files
+  remain in git history).
+- `vibe/config.toml`: removed the Alacritty permission entries — `~/.config/alacritty/*`
+  from the `write_file` and `edit` allowlists, `~/.config/alacritty/themes/*` and the
+  `alacritty` command from the `bash` allowlist — live (`~/.vibe/config.toml`, backup
+  at `~/.vibe/config.toml.bak-pre-alacritty-removal`) and mirrored here.
+- `vibe/config.toml` re-synced from live per the manual diff procedure: picked up
+  `auto_compact_threshold = 500000` on the `mistral-large-4-0` model, which the copy
+  had missed. Copy re-verified identical to live except the `<YOUR_CONTEXT7_KEY>`
+  placeholder.
+
 ## 2026-12-13
 
 - Synced `pi/` and `omo/` from live and added the new `vibe/` module; version

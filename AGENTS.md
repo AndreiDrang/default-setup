@@ -1,12 +1,12 @@
 # AGENTS.md — instructions for coding agents working on this repo
 
 This repo is a backup of the personal terminal + AI-CLI stack
-(Alacritty + Zellij + vibe + pi coding agent + omo agent). Follow these rules when
+(Zellij + vibe + pi coding agent + omo agent). Follow these rules when
 asked to update, refresh, or extend it.
 
 ## Restoring (context — don't do this on request here)
 
-- Install the stack: `sudo apt install alacritty zellij` (or zellij from its
+- Install the stack: `sudo apt install zellij` (or zellij from its
   [official releases](https://github.com/zellij-org/zellij/releases)); vibe via its
   official installer (binary at `~/.local/bin/vibe`); pi via npm
   (`@earendil-works/pi-coding-agent`); omo via bun (`bun add -g omo-ai`).
@@ -20,8 +20,6 @@ When live configs have changed and the backup must catch up:
 
 1. `cp` the live configs over the repo copies (for directories, mirror with
    `rsync -a --delete` so files removed live also disappear from the repo):
-   - `~/.config/alacritty/alacritty.toml` → `alacritty/alacritty.toml`
-   - `~/.config/alacritty/themes/kanagawa_wave.toml` → `alacritty/themes/kanagawa_wave.toml`
    - `~/.config/zellij/config.kdl` → `zellij/config.kdl`
    - `~/.pi/agent/settings.json` → `pi/settings.json`
    - `~/.pi/agent/extensions/` → `pi/extensions/`
@@ -44,14 +42,13 @@ When live configs have changed and the backup must catch up:
 3. If a component version changed, update the version table in `README.md`.
 4. Never commit secrets, `auth.json`, sessions, or other state files.
 5. Verify after any restore/refresh: `zellij setup --check` and
-   `alacritty --version && zellij --version && omo --version`.
+   `zellij --version && omo --version`.
 
 ## Mandatory: fill the change log (config changes only)
 
 Record an entry in `log.md` **only when the stored config data changes** —
-anything under `alacritty/`, `zellij/`, `vibe/`, `pi/`, `omo/`, or
-`extra-skills/` (including version bumps that also touch the version table in
-`README.md`).
+anything under `zellij/`, `vibe/`, `pi/`, `omo/`, or `extra-skills/` (including
+version bumps that also touch the version table in `README.md`).
 
 Do **not** log changes to `README.md` prose, `AGENTS.md`, `log.md` itself,
 or any other non-config files — those need no changelog entry.

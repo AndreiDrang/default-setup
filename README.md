@@ -1,4 +1,4 @@
-# default-setup — Alacritty + Zellij + vibe + pi + omo baseline
+# default-setup — Zellij + vibe + pi + omo baseline
 
 Backup of my personal terminal + AI-CLI stack, captured 2026-09-20.
 Self-sufficient: everything needed to restore lives in this repo — copy each
@@ -8,9 +8,7 @@ stored config to its destination and you're back at the known-good state.
 
 | Component       | Version                      | Notes                                                                |
 | --------------- | ---------------------------- | -------------------------------------------------------------------- |
-| Alacritty       | 0.17.0                       | terminal emulator                                                    |
-| Zellij          | 0.46.1                       | multiplexer; Alacritty starts it as its shell                        |
-| Theme           | Kanagawa Wave                | palette file imported by `alacritty.toml`                            |
+| Zellij          | 0.46.1                       | terminal emulator + multiplexer in one (`zellij terminal`)           |
 | Bash            | 5.3.9                        | stock + dynamic pane-title block (OSC 0)                             |
 | Vibe CLI        | 3.2.3                        | agent this stack is edited with; binary at `~/.local/bin/vibe`       |
 | pi coding agent | 1.10.0                       | npm global `@earendil-works/pi-coding-agent` under nvm Node v24.16.0 |
@@ -23,8 +21,6 @@ Copy each file to its live location (`mkdir -p` the parent dir first):
 
 | Stored in repo                        | Destination                                       |
 | ------------------------------------- | ------------------------------------------------- |
-| `alacritty/alacritty.toml`            | `~/.config/alacritty/alacritty.toml`              |
-| `alacritty/themes/kanagawa_wave.toml` | `~/.config/alacritty/themes/kanagawa_wave.toml`   |
 | `zellij/config.kdl`                   | `~/.config/zellij/config.kdl`                     |
 | `pi/settings.json`                    | `~/.pi/agent/settings.json`                       |
 | `pi/mcp-adapter.json`                 | `~/.pi/agent/mcp-adapter.json` (then `chmod 600`) |
@@ -40,12 +36,11 @@ Copy each file to its live location (`mkdir -p` the parent dir first):
 
 What each piece does:
 
-- **`alacritty.toml`** — imports the Kanagawa Wave theme, owns background/cursor/font
-  (wheat cursor override), and launches zellij as its shell (`zellij attach -c main`),
-  so every terminal window lands in the zellij `main` session.
-- **`kanagawa_wave.toml`** — full palette; included so no external theme repo is needed.
 - **`config.kdl`** — keybinds, options, `default_mode "locked"`,
-  `theme_dark "kanagawa"` / `theme_light "catppuccin-latte"`.
+  `session_name "main"`, `theme_dark "kanagawa"` / `theme_light "catppuccin-latte"`.
+  Zellij's own terminal window (`zellij terminal`; launcher installed with
+  `zellij setup --install-desktop-entry`) opens straight into the `main` session,
+  so no separate terminal emulator is needed.
 - **`settings.json`** — pi theme, default model `zai/glm-5.4` + thinking `high`,
   enabled packages list, subagent model overrides.
 - **`mcp-adapter.json`** — 12 MCP servers incl. `highcharts`, `lighthouse`,
@@ -84,7 +79,8 @@ What each piece does:
   `agents-sdk`, `cloudflare`, `commit`, `durable-objects`, `kami` (symlink to
   `~/.agents/skills/kami`), `security-audit`, `workers-best-practices`, `wrangler`.
 - **`extra-skills/`** — доп. скиллы, не привязанные к конкретному агенту
-  (сейчас: `okf-knowledge`, база знаний ОКФ; идентичен `pi/skills/okf-knowledge`).
+  (сейчас: `okf-knowledge` v0.1.0 из проекта tbel, база знаний ОКФ — `SKILL.md` +
+  `references/`, `templates/`, `scripts/`; идентичен `pi/skills/okf-knowledge`).
   При необходимости копируются в `.agents/skills/` нужного проекта.
 - **`bash/pane-title.sh`** — dynamic zellij pane titles: while a command runs the pane
   title shows the command, at the prompt it shows `user@host: cwd`. Zellij renders this
@@ -107,5 +103,5 @@ opencode is no longer part of the stack: the binary/config are gone and its
 leftover entries were removed from `vibe/config.toml` and the pi/omo
 `tokenjuice.js` extensions.
 Verify after restore: `zellij setup --check` and
-`alacritty --version && zellij --version && vibe --version && pi --version && omo --version`.
+`zellij --version && vibe --version && pi --version && omo --version`.
 
