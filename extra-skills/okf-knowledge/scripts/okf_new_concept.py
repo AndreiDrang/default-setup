@@ -5,11 +5,11 @@ Creates <bundle>/<path>.md with filled frontmatter and a body skeleton,
 and appends a routing line to the bucket index when one exists.
 
 Usage:
-    python .agents/skills/okf-knowledge/scripts/okf_new_concept.py \
-        --bundle okf --path rules/my-new-rule --type "Business Rule" \
+    python <skill-dir>/scripts/okf_new_concept.py \
+        --bundle <bundle> --path rules/my-new-rule --type "Business Rule" \
         --title "My new rule" --description "One-sentence routing summary." \
-        --resource src/tbel/modules/... --source src/tbel/modules/... \
-        --source tests/modules/... --tag rules --tag portfolio
+        --resource <path/to/source-file> --source <path/to/source-file> \
+        --source <path/to/test-file> --tag rules
 
 Then: fill the body, cite evidence in `# Citations`, add a log.md entry,
 and run okf_validate.py. Use --force to overwrite, --no-index to skip the
@@ -77,6 +77,14 @@ def build_frontmatter(args: argparse.Namespace) -> str:
     return "\n".join(lines) + "\n"
 
 
+def _display(path: Path) -> str:
+    """Return ``path`` relative to the working directory when possible."""
+    try:
+        return path.relative_to(Path.cwd()).as_posix()
+    except ValueError:
+        return path.as_posix()
+
+
 def update_index(bundle: Path, concept: Path, title: str, description: str) -> str | None:
     index = concept.parent / "index.md"
     if not index.is_file():
@@ -97,7 +105,7 @@ def update_index(bundle: Path, concept: Path, title: str, description: str) -> s
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--bundle", type=Path, required=True, help="path to the okf/ bundle")
+    parser.add_argument("--bundle", type=Path, required=True, help="path to the bundle directory (<scope-root>/okf)")
     parser.add_argument("--path", required=True, help="concept ID relative to the bundle, e.g. rules/my-new-rule (no .md)")
     parser.add_argument("--type", required=True, help="concept type, e.g. 'Business Rule' (see templates/types.md)")
     parser.add_argument("--title", required=True)
@@ -142,8 +150,9 @@ def main() -> int:
     print("\nnext steps:")
     print("  1. fill the TODO sections; ground every claim in source_paths")
     print("  2. add a newest-first entry to log.md (**Creation**: link + one clause)")
-    print("  3. python .agents/skills/okf-knowledge/scripts/okf_validate.py "
-          "--bundle okf --repo-root . --check-agents-md")
+    validate = Path(__file__).resolve().parent / "okf_validate.py"
+    print(f"  3. python {_display(validate)} --bundle {_display(bundle)} "
+          "--repo-root <repository-root> --check-agents-md")
     return 0
 
 

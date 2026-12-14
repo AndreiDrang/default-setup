@@ -3,8 +3,11 @@
 Run after any bundle write:
 
 ```bash
-python .agents/skills/okf-knowledge/scripts/okf_validate.py --bundle okf --repo-root .
+python <skill-dir>/scripts/okf_validate.py --bundle <bundle> --repo-root <repository-root>
 ```
+
+`<skill-dir>` is the directory containing `SKILL.md`; `<bundle>` is
+`<scope-root>/okf`.
 
 `okf_validate.py` automates the rows marked **[auto]**. The rest are
 judgment checks the agent performs during Pass 2 — the script cannot see
@@ -19,7 +22,7 @@ rows have been considered.
 - [auto] Only the bundle-root `index.md` has frontmatter, declaring
   `okf_version` and nothing else.
 - [auto] `index.md` / `log.md` are never used as concept documents
-  (guaranteed by the reserved-name rule; the script verifies no *other*
+  (guaranteed by the reserved-name rule; the script verifies no _other_
   file is named that way outside indexes/logs).
 - [auto] `log.md` sections are `## YYYY-MM-DD`, newest first.
 
@@ -40,7 +43,7 @@ rows have been considered.
   (run `okf_prune_log.py` when over the limit).
 - [auto] Root `AGENTS.md` (with `--check-agents-md`): exactly one
   `<!-- okf-knowledge:start -->` … `<!-- okf-knowledge:end -->` pair, block
-  matches `templates/agents-md-block.md`.
+  matches `templates/agents-md-block.md` with `<bundle>` substituted.
 - Concepts are domain-oriented, not one-per-source-file summaries.
 - Stable Concept IDs were preserved; moves updated all incoming links, the
   indexes, and `log.md`.

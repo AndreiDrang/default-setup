@@ -3,8 +3,8 @@
 Newest first. Logs only what the okf-knowledge skill creates, updates, or
 discovers during a run — never fabricated history, never formatting-only
 edits. Entries older than <YYYY-MM-DD> are pruned to keep this file under
-1000 lines; the full history remains in git (`git log --follow -- okf/log.md`,
-add `-p` to see the removed content).
+1000 lines; the full history remains in git
+(`git log --follow -- <bundle>/log.md`, add `-p` to see the removed content).
 
 ## 2026-12-14
 
@@ -28,8 +28,8 @@ Rules:
 - PRUNING RULE: if this file exceeds 1000 lines, prune whole oldest
   `## YYYY-MM-DD` sections (never the newest one, never the header) until
   it is back under the limit, then update the `<YYYY-MM-DD>` cutoff in the
-  header. Run `python .agents/skills/okf-knowledge/scripts/okf_prune_log.py
-  --log okf/log.md` (use --dry-run first). The header must always state how to
-  recover pruned entries via git, as above.
-Real example: okf/log.md
+  header. Run `python <skill-dir>/scripts/okf_prune_log.py
+  --log <bundle>/log.md` (use --dry-run first). The header must always state
+  how to recover pruned entries via git, as above.
+- `<bundle>` is the bundle path relative to the repository root (e.g. `okf`).
 -->

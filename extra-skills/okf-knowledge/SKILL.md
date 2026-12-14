@@ -1,6 +1,6 @@
 ---
 name: okf-knowledge
-version: "0.1.0"
+version: "0.2.0"
 description: Creates, updates, audits, and maintains repository-grounded Open Knowledge Format bundles with stable concept identities, retrieval-oriented navigation, and validating scripts. Use for any okf/ bundle init, refresh, concept authoring, move/deprecation, or audit.
 ---
 
@@ -20,12 +20,12 @@ concepts; reconcile stale concepts with current code.
 
 ## Skill layout
 
-```
-.agents/skills/okf-knowledge/
+```text
+<skill-dir>/                   # directory containing this SKILL.md
 ├── SKILL.md                  # this file: core rules and workflow
 ├── templates/
 │   ├── concept.md            # annotated concept template (frontmatter + body)
-│   ├── types.md              # per-type body guide + real okf/ example each
+│   ├── types.md              # per-type body guide + example Concept IDs
 │   ├── root-index.md         # bundle-root index.md template
 │   ├── directory-index.md    # bucket index.md template
 │   ├── log.md                # log.md template incl. the pruning rule
@@ -34,16 +34,22 @@ concepts; reconcile stale concepts with current code.
 │   ├── okf_new_concept.py    # scaffold a concept + bucket-index line
 │   ├── okf_validate.py       # conformance + producer-quality validation
 │   ├── okf_prune_log.py      # enforce the log.md line limit
-│   └── README.md             # usage examples (run against okf/)
+│   └── README.md             # usage examples
 └── references/
     ├── conformance.md        # OKF v0.1 Level-1 rules (condensed spec)
     ├── checklist.md          # Level-2/3 validation checklist (what the script checks)
-    └── bundle-anatomy.md     # worked example: the real okf/ tree and its conventions
+    └── bundle-anatomy.md     # generic bundle layout and its conventions
 ```
 
 Read the support file for the artifact you are building; do not guess its
-shape. All examples in `templates/` and `references/` point at real files in
-this repository's `okf/` bundle.
+shape. Examples in `templates/` and `references/` use placeholder IDs and
+paths; when the target bundle already exists, its own files are the
+authoritative examples of local conventions (bucket names, `type` values,
+tags).
+
+Placeholders used throughout: `<skill-dir>` = the directory containing this
+`SKILL.md`; `<bundle>` = `<scope-root>/okf` expressed relative to
+`<repository-root>` (e.g. `okf`).
 
 ## Parameter and scope
 
@@ -60,7 +66,9 @@ Exactly one optional parameter: `[root_directory]` (e.g. `okf-knowledge`,
 ## Write boundary
 
 Permitted writes: `<scope-root>/okf/**`, plus the managed block in an existing
-`<repository-root>/AGENTS.md`. Never create a root `AGENTS.md`, never touch
+`<repository-root>/AGENTS.md`. A bundle-root `okf/AGENTS.md` (optional) is a
+`Reference` concept holding bundle-specific authoring rules; it needs
+frontmatter but need not be listed in the root index. Never create a root `AGENTS.md`, never touch
 product code/tests/config/unrelated docs, UTF-8, exactly one trailing newline,
 preserve unknown frontmatter keys, prefer atomic writes. Bundle lives at
 `<scope-root>/okf/`.
@@ -83,7 +91,7 @@ preserve unknown frontmatter keys, prefer atomic writes. Bundle lives at
 ## Concept identity
 
 - Concept ID = bundle-relative path without `.md`, lowercase kebab-case
-  (`rules/portfolio-limit`). Paths are persistent public identifiers; rename
+  (`rules/order-limit`). Paths are persistent public identifiers; rename
   only when materially misleading, and then update every incoming link, the
   indexes, and `log.md` in the same change.
 - One concept = one stable unit of knowledge (rule, flow, entity, contract).
@@ -135,16 +143,16 @@ Accelerate with the scripts (see `scripts/README.md`):
 
 ```bash
 # scaffold a concept:
-python .agents/skills/okf-knowledge/scripts/okf_new_concept.py \
-  --bundle okf --path rules/my-rule --type "Business Rule" \
-  --title "My rule" --description "…" --source src/tbel/…
+python <skill-dir>/scripts/okf_new_concept.py \
+  --bundle <bundle> --path rules/my-rule --type "Business Rule" \
+  --title "My rule" --description "…" --source <path/to/source-file>
 
 # validate the bundle:
-python .agents/skills/okf-knowledge/scripts/okf_validate.py \
-  --bundle okf --repo-root . --check-agents-md
+python <skill-dir>/scripts/okf_validate.py \
+  --bundle <bundle> --repo-root . --check-agents-md
 
 # enforce the log line limit:
-python .agents/skills/okf-knowledge/scripts/okf_prune_log.py --log okf/log.md
+python <skill-dir>/scripts/okf_prune_log.py --log <bundle>/log.md
 ```
 
 ## log.md rules — including the pruning rule
@@ -163,7 +171,7 @@ python .agents/skills/okf-knowledge/scripts/okf_prune_log.py --log okf/log.md
   > Newest first. Logs only what this skill creates, updates, or discovers.
   > Entries older than `<YYYY-MM-DD>` are pruned to keep this file under
   > 1000 lines; the full history remains in git
-  > (`git log --follow -- okf/log.md`, add `-p` to see the removed content).
+  > (`git log --follow -- <bundle>/log.md`, add `-p` to see the removed content).
 
   Run `scripts/okf_prune_log.py --log <path> [--dry-run]` to do this
   mechanically; `okf_validate.py` fails when the limit is exceeded.
@@ -172,8 +180,8 @@ python .agents/skills/okf-knowledge/scripts/okf_prune_log.py --log okf/log.md
 
 When `<repository-root>/AGENTS.md` exists, ensure exactly one
 `<!-- okf-knowledge:start -->` … `<!-- okf-knowledge:end -->` pair whose
-content matches `templates/agents-md-block.md` (this repository's adapted
-block is canonical). Replace only between markers; append if absent; if only
+content matches `templates/agents-md-block.md` with `<bundle>` replaced by
+the actual bundle path. Replace only between markers; append if absent; if only
 one marker exists, leave the file unchanged and report it unresolved. Write
 the block only after the bundle write succeeded.
 
@@ -191,7 +199,7 @@ updatable, complete that part and report the rest as unresolved.
 OKF knowledge documentation updated
 
 Version:
-- Skill 0.1.0
+- Skill 0.2.0
 - OKF 0.1
 
 Repository root:

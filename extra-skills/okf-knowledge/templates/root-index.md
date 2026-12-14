@@ -5,8 +5,8 @@ okf_version: '0.1'
 # <Bundle Title>
 
 <2–4 sentences: what this bundle documents, organized around which concepts.
-State the documentation scope (e.g. "primarily `src/tbel/`") and where the
-`okf/` directory sits.>
+State the documentation scope (e.g. "primarily `<main-source-dir>/`") and
+where the `okf/` directory sits.>
 
 ## How to navigate
 
@@ -27,5 +27,4 @@ Rules:
 - It is a routing surface: link directories and key concepts, do not summarize
   their bodies. Never list every concept here.
 - Leading-`/` links resolve from the bundle root.
-Real example: okf/index.md
 -->

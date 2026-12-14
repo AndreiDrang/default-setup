@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
 """Prune an OKF log.md back under the line limit.
 
-Rule: okf/log.md must stay <= --max-lines lines (default 1000). When it
+Rule: <bundle>/log.md must stay <= --max-lines lines (default 1000). When it
 exceeds the limit, whole oldest `## YYYY-MM-DD` sections are removed (never
 the header, never the newest section) until it fits, and the header note is
 updated to name the new cutoff date and how to recover pruned entries:
 
     Entries older than <YYYY-MM-DD> are pruned to keep this file under
     1000 lines; the full history remains in git
-    (`git log --follow -- okf/log.md`, add `-p` to see removed content).
+    (`git log --follow -- <bundle>/log.md`, add `-p` to see removed content).
 
 Usage:
-    python .agents/skills/okf-knowledge/scripts/okf_prune_log.py \
-        --log okf/log.md [--max-lines 1000] [--repo-root .] [--dry-run]
+    python <skill-dir>/scripts/okf_prune_log.py \
+        --log <bundle>/log.md [--max-lines 1000] [--repo-root .] [--dry-run]
 """
 
 from __future__ import annotations
