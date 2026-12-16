@@ -31,7 +31,7 @@ Copy each file to its live location (`mkdir -p` the parent dir first):
 | `omo/extensions/`                     | `~/.omo/agent/extensions/`                        |
 | `vibe/config.toml`                    | `~/.vibe/config.toml`                             |
 | `vibe/skills/`                        | `~/.vibe/skills/`                                 |
-| `extra-skills/`                       | в `.agents/skills/` нужного проекта               |
+| `extra-skills/`                       | `~/.agents/skills/` or project `.agents/skills/`  |
 | `bash/pane-title.sh`                  | append to `~/.bashrc`                             |
 
 What each piece does:
@@ -51,11 +51,13 @@ What each piece does:
   each provider (`~/.pi/agent/auth.json` is never backed up).
 - **`extensions/`** — `herdr-agent-state.ts`, `tokenjuice.js`, `rtk.ts` (rewrites bash
   commands through `rtk` for token savings) — all vendored.
-- **`pi/skills/`** — all 11 skills vendored from `~/.pi/agent/skills/`:
+- **`pi/skills/`** — all 14 skills vendored from `~/.pi/agent/skills/`:
   `agents-sdk`, `cloudflare`, `cloudflare-worker-readme`, `durable-objects`,
-  `mcp-server-architecture`, `okf-knowledge`, `python-docs-and-comments`,
-  `tests-creation`, `use-railway`, `workers-best-practices`, `wrangler` (originally
-  gist-fetched; stored here so a restore doesn't depend on the gists).
+  `generate-readme`, `json-logging`, `mcp-server-architecture`, `okf-knowledge`
+  (v0.2.0), `python-docs-and-comments`, `supabase-postgres-best-practices`,
+  `tests-creation`, `use-railway` (1.8.0), `workers-best-practices`, `wrangler`
+  (the Cloudflare/Railway ones originally gist-fetched; stored here so a restore
+  doesn't depend on the gists). Kept identical to live by union syncs (see `log.md`).
 - **`omo/settings.json`** — omo theme `dark`, default provider
   `zai` model `glm-5.4` + thinking `high`, enabled packages
   list, subagent model overrides (same shape as pi's settings).
@@ -75,14 +77,26 @@ What each piece does:
   **Sanitized**: `CONTEXT7_API_KEY` appears only as `<YOUR_CONTEXT7_KEY>` —
   fill it after restore. The old `opencode-ai`/`opencode-studio-server`
   bash-allowlist entries were removed together with opencode itself.
-- **`vibe/skills/`** — all 8 skills vendored from `~/.vibe/skills/`:
-  `agents-sdk`, `cloudflare`, `commit`, `durable-objects`, `kami` (symlink to
-  `~/.agents/skills/kami`), `security-audit`, `workers-best-practices`, `wrangler`.
-- **`extra-skills/`** — доп. скиллы, не привязанные к конкретному агенту
-  (сейчас: `okf-knowledge` v0.2.0 из проекта tbel, база знаний ОКФ — `SKILL.md` +
-  `references/`, `templates/`, `scripts/`; проектно-независимая версия без путей и
-  примеров tbel; идентичен `pi/skills/okf-knowledge`).
-  При необходимости копируются в `.agents/skills/` нужного проекта.
+- **`vibe/skills/`** — all 28 skills vendored from `~/.vibe/skills/`: the 26-skill
+  Cloudflare registry set (refreshed 2026-12-08: `agents-sdk`, `artifacts`, `basin`,
+  `cf-cli`, `cloudflare`, `cloudflare-app-bootstrap`, `cloudflare-email-service`,
+  `cloudflare-one`, `cloudflare-one-migrations`, `durable-objects`, `flagship`,
+  `frameworks-on-cloudflare`, `gateway-workers`, `k2`, `nextjs-on-cloudflare`,
+  `programmable-flow-protection`, `sandbox-migrate-to-next`, `sandbox-next`,
+  `sandbox-sdk`, `sandbox-stable`, `turnstile-spin`, `web-perf`,
+  `workers-best-practices`, `workers-development`, `workers-profiling`, `wrangler`)
+  plus `commit` and `security-audit`, which the registry no longer ships (kept
+  re-installed live from this copy). The old `kami` symlink was dropped — its
+  target no longer exists anywhere.
+- **`extra-skills/`** — agent-independent skills; mirrors the global
+  `~/.agents/skills/` in both directions (newest version wins), so it is both the
+  backup of the global skills and the stash they are installed from. Now:
+  `find-skills` (vercel-labs/skills), `use-railway` 1.8.0 (identical copies also
+  live in `~/.claude/skills/` and `~/.codex/skills/`) and `okf-knowledge` v0.2.0
+  (project-agnostic OKF knowledge-base skill: `SKILL.md` + `references/`,
+  `templates/`, `scripts/`; identical to `pi/skills/okf-knowledge`). Copy into a
+  project's `.agents/skills/` when needed. `~/.agents/.skill-lock.json` (the
+  `npx skills` lock) tracks only `find-skills` and is not backed up.
 - **`bash/pane-title.sh`** — dynamic zellij pane titles: while a command runs the pane
   title shows the command, at the prompt it shows `user@host: cwd`. Zellij renders this
   in pane frames and collapsed/stacked pane lines. Precedence: manual rename

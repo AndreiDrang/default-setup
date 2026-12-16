@@ -1,5 +1,31 @@
 # Changelog
 
+## 2026-12-15
+
+- `pi/skills/`: synced as a union (newest wins) after live `~/.pi/agent/skills/`
+  turned out to be reverted vs the repo — 7 skills missing live, `okf-knowledge`
+  back at v0.0.2 (single `SKILL.md`), `use-railway` at 1.7.1. Live restored from
+  the repo (7 skills + `okf-knowledge` v0.2.0 + `use-railway` 1.8.0); the repo
+  gained the 3 skills that existed only live: `generate-readme`, `json-logging`
+  (v1.2.0), `supabase-postgres-best-practices`. Now 14 skills, identical on both
+  sides.
+- `vibe/skills/`: live `~/.vibe/skills/` had moved to a 26-skill Cloudflare
+  registry set (refreshed 2026-12-08). Pulled all 26 into the repo — the 5
+  overlapping skills (`agents-sdk`, `cloudflare`, `durable-objects`,
+  `workers-best-practices`, `wrangler`) replaced by the newer registry versions.
+  `commit` and `security-audit` were gone live, so they were re-installed into
+  live from the repo (union both ways). Dropped the `kami` symlink: its target
+  `~/.agents/skills/kami` no longer exists anywhere. Now 28 skills, identical on
+  both sides.
+- `extra-skills/` ↔ global `~/.agents/skills/`: now synced bidirectionally
+  (newest wins) instead of being a manual-only stash. Pulled `find-skills`
+  (vercel-labs/skills) and `use-railway` into the stash; installed
+  `okf-knowledge` v0.2.0 into `~/.agents/skills/`; upgraded `use-railway`
+  1.7.1 → 1.8.0 in `~/.agents/skills/`, `~/.claude/skills/` and
+  `~/.codex/skills/` (identical copies). Stash and global dir are identical
+  (3 skills). `~/.agents/.skill-lock.json` left untouched (still tracks only
+  `find-skills`).
+
 ## 2026-12-14
 
 - `extra-skills/okf-knowledge/`: upgraded v0.0.2 → v0.1.0 from the tbel project

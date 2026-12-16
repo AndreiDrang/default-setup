@@ -31,8 +31,11 @@ When live configs have changed and the backup must catch up:
    - omo no longer has `models.json` (its successor `models-store.json` is a
      self-refreshing model-catalog cache — not backed up) and no custom
      `hard-planner*` skills; don't re-add `omo/models.json` or `omo/skills/`.
-   - `extra-skills/` is a manual stash of extra skills, not synced from any
-     live location — add or remove skills there directly.
+   - `extra-skills/` ↔ `~/.agents/skills/` (global, agent-independent skills;
+     `~/.claude/skills/` and `~/.codex/skills/` may hold identical copies): sync
+     bidirectionally as a union — pull live-only skills into the stash, push
+     stash-only skills (e.g. `okf-knowledge`) live, newest version wins. Never
+     hand-edit `~/.agents/.skill-lock.json` (managed by `npx skills`).
 2. `pi/mcp-adapter.json` (live: `~/.pi/agent/mcp-adapter.json`),
    `omo/mcp-adapter.json` (live: `~/.omo/agent/mcp-adapter.json`) and
    `vibe/config.toml` (live: `~/.vibe/config.toml`): **never** `cp`
@@ -43,6 +46,13 @@ When live configs have changed and the backup must catch up:
 4. Never commit secrets, `auth.json`, sessions, or other state files.
 5. Verify after any restore/refresh: `zellij setup --check` and
    `zellij --version && omo --version`.
+
+Skill dirs (`pi/skills/`, `vibe/skills/`, `extra-skills/`) are the exception to
+the `--delete` mirror: live skill dirs have been found stale or reverted
+(2026-12-15: live pi lacked 7 skills and had `okf-knowledge` v0.0.2 /
+`use-railway` 1.7.1 while the repo had v0.2.0 / 1.8.0). `diff -rq` first, then
+sync as a union with newest-version-wins (check `version:` frontmatter and
+`skill:<name>@<version>` markers) — never `--delete` the newer side.
 
 ## Mandatory: fill the change log (config changes only)
 
