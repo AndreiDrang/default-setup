@@ -6,13 +6,14 @@ stored config to its destination and you're back at the known-good state.
 
 ## Stack and versions
 
-| Component       | Version                      | Notes                                                                |
-| --------------- | ---------------------------- | -------------------------------------------------------------------- |
-| Zellij          | 0.46.1                       | terminal emulator + multiplexer in one (`zellij terminal`)           |
-| Bash            | 5.3.9                        | stock + dynamic pane-title block (OSC 0)                             |
-| Vibe CLI        | 3.2.3                        | agent this stack is edited with; binary at `~/.local/bin/vibe`       |
-| pi coding agent | 1.10.0                       | npm global `@earendil-works/pi-coding-agent` under nvm Node v24.16.0 |
-| omo agent       | 5.1.108 (senpi 2026.12.12)   | pi-family CLI agent; bun global `omo-ai` under `~/.bun`              |
+| Component          | Version                           | Notes                                                                                                              |
+| ------------------ | --------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| Zellij             | 0.46.1                            | terminal emulator + multiplexer in one (`zellij terminal`)                                                         |
+| Bash               | 5.3.9                             | stock + dynamic pane-title block (OSC 0)                                                                           |
+| Vibe CLI           | 3.2.3                             | agent this stack is edited with; binary at `~/.local/bin/vibe`                                                     |
+| pi coding agent    | 1.10.0                            | npm global `@earendil-works/pi-coding-agent` under nvm Node v24.16.0                                               |
+| oppi (HuggingFace) | 0.1.0 (git `0448f03`, 2026-11-30) | pi extension package loaded on demand with `pi -e git:github.com/huggingface/oppy`; nothing installed or persisted |
+| omo agent          | 5.1.108 (senpi 2026.12.12)        | pi-family CLI agent; bun global `omo-ai` under `~/.bun`                                                            |
 | OS              | Ubuntu 26.04.1 LTS (Wayland) | —                                                                    |
 
 ## Stored configs and where they go
@@ -58,6 +59,19 @@ What each piece does:
   `tests-creation`, `use-railway` (1.8.1), `workers-best-practices`, `wrangler`
   (the Cloudflare/Railway ones originally gist-fetched; stored here so a restore
   doesn't depend on the gists). Kept identical to live by union syncs (see `log.md`).
+- **oppi** — HuggingFace's `@huggingface/oppi`: a single pi extension
+  (`extension/oppi.ts`) that replaces pi's four tools (`bash`, `read`, `edit`,
+  `write`) and its system prompt with versions reworked from Harness
+  Leaderboard trajectory findings (background jobs survive timeouts, 300 s
+  default bash timeout, head+tail output truncation, a diff returned after
+  edits, ≈820-token prompt). Run it on demand with
+  `pi -e git:github.com/huggingface/oppy`: pi clones the repo (SSH remote,
+  re-fetched on every start) into `~/.pi/agent/tmp/extensions/git-github.com/`
+  and writes nothing to `settings.json`. Deliberately **not** in
+  `pi/settings.json` `packages` — a global install would replace the tools and
+  prompt of every pi session (upstream recommends `-e` or `--local`). Tuning via
+  env: `OPPI_BASH_TIMEOUT` (300), `OPPI_MAX_OUTPUT_CHARS` (12000),
+  `OPPI_OUTPUT_DIR` (`/tmp/oppi-output`). Nothing to restore beyond the command.
 - **`omo/settings.json`** — omo theme `dark`, default provider
   `zai` model `glm-5.4` + thinking `high`, enabled packages
   list, subagent model overrides (same shape as pi's settings).
@@ -105,7 +119,9 @@ What each piece does:
 
 Not backed up (reinstall or regenerate): pi/omo/vibe prompts / profiles,
 npm addons (reinstall via `pi install npm:<package>`), sessions and state,
-all secrets. omo's skills are all gist-fetched now (re-fetch them from
+all secrets. `oppi` stores no config either — the `-e` clone under
+`~/.pi/agent/tmp/extensions/` is a cache and is never synced.
+omo's skills are all gist-fetched now (re-fetch them from
 <https://gist.github.com/AndreiDrang>; pi skills are stored in `pi/skills/`).
 omo's `models-store.json` (successor of the old `models.json`) is a
 self-refreshing model-catalog cache and is not backed up.

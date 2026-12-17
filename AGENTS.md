@@ -36,6 +36,14 @@ When live configs have changed and the backup must catch up:
      bidirectionally as a union — pull live-only skills into the stash, push
      stash-only skills (e.g. `okf-knowledge`) live, newest version wins. Never
      hand-edit `~/.agents/.skill-lock.json` (managed by `npx skills`).
+   - oppi (HuggingFace `@huggingface/oppi`, run as
+     `pi -e git:github.com/huggingface/oppy`) has no config to sync: pi fetches
+     it on demand and caches the clone under `~/.pi/agent/tmp/extensions/` — a
+     cache, never copy it into the repo. Do not add
+     `git:github.com/huggingface/oppy` to `pi/settings.json` `packages` (it
+     replaces pi's tools and system prompt in every session). Only update its
+     README row when the upstream tag/commit noted there has moved (check with
+     `git -C ~/.pi/agent/tmp/extensions/git-github.com/*/huggingface/oppy describe --tags`).
 2. `pi/mcp-adapter.json` (live: `~/.pi/agent/mcp-adapter.json`),
    `omo/mcp-adapter.json` (live: `~/.omo/agent/mcp-adapter.json`) and
    `vibe/config.toml` (live: `~/.vibe/config.toml`): **never** `cp`
