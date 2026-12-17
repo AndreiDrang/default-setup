@@ -26,6 +26,7 @@ When live configs have changed and the backup must catch up:
    - `~/.pi/agent/skills/` → `pi/skills/`
    - `~/.omo/agent/settings.json` → `omo/settings.json`
    - `~/.omo/agent/extensions/` → `omo/extensions/`
+   - `~/.omo/omo.jsonc` → `omo/omo.jsonc` (omo's own config, no secrets — plain `cp`)
    - `~/.vibe/config.toml` → `vibe/config.toml`
    - `~/.vibe/skills/` → `vibe/skills/`
    - omo no longer has `models.json` (its successor `models-store.json` is a
@@ -35,7 +36,10 @@ When live configs have changed and the backup must catch up:
      `~/.claude/skills/` and `~/.codex/skills/` may hold identical copies): sync
      bidirectionally as a union — pull live-only skills into the stash, push
      stash-only skills (e.g. `okf-knowledge`) live, newest version wins. Never
-     hand-edit `~/.agents/.skill-lock.json` (managed by `npx skills`).
+     hand-edit `~/.agents/.skill-lock.json` (managed by `npx skills`); refresh
+     the skills it manages (the five cloudflare ones, `find-skills`,
+     `merge-ready`, `security-audit`) with `npx skills update`, never by hand,
+     then re-sync.
    - oppi (HuggingFace `@huggingface/oppi`, run as
      `pi -e git:github.com/huggingface/oppy`) has no config to sync: pi fetches
      it on demand and caches the clone under `~/.pi/agent/tmp/extensions/` — a
@@ -61,6 +65,14 @@ the `--delete` mirror: live skill dirs have been found stale or reverted
 `use-railway` 1.7.1 while the repo had v0.2.0 / 1.8.0). `diff -rq` first, then
 sync as a union with newest-version-wins (check `version:` frontmatter and
 `skill:<name>@<version>` markers) — never `--delete` the newer side.
+
+## Multiple machines
+
+This repo is synced from more than one machine (the 2026-12-15 union sync was
+committed elsewhere and pulled here on 2026-12-18). "Live" always means the
+machine you are on: `git pull` first, and when live disagrees with the repo,
+check the commit dates / `git reflog` before calling it a revert — a skill that
+is "missing" live may simply never have been installed on this box.
 
 ## Mandatory: fill the change log (config changes only)
 

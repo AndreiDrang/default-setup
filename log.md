@@ -7,14 +7,32 @@
   `hideThinkingBlock` `true` → `false`, new `cacheWarming: "idle"` key.
   `pi/extensions/` and `pi/mcp-adapter.json` verified unchanged vs live (the
   latter identical after placeholder substitution) — not touched.
-- `pi/skills/`: union sync again — live was missing `generate-readme`,
-  `json-logging` and `supabase-postgres-best-practices` for the second time
-  (restored from the repo), while live `use-railway` had moved on to 1.8.1
-  (queryable changelog / `railway changelog` CLI commands, CLI source refs up
-  to v5.49.1) → pulled into the repo. Now 14 skills, identical on both sides.
+- `pi/skills/`: union sync — this machine's live `~/.pi/agent/skills/` had
+  never received `generate-readme`, `json-logging` and
+  `supabase-postgres-best-practices` (the 2026-12-15 sync below ran on another
+  machine; its commits were only pulled here today) → pushed from the repo,
+  while live `use-railway` had moved on to 1.8.1 (queryable changelog /
+  `railway changelog` CLI commands, CLI source refs up to v5.49.1) → pulled
+  into the repo. Now 14 skills, identical on both sides.
 - `extra-skills/use-railway/`: 1.8.0 → 1.8.1 from live
   `~/.agents/skills/use-railway` (the `~/.claude/skills/` and `~/.codex/skills/`
   copies were already 1.8.1 live); identical to `pi/skills/use-railway` again.
+- `omo/`: `settings.json`, `extensions/` and `mcp-adapter.json` verified
+  identical to live omo 5.1.141 (the latter after placeholder substitution) —
+  untouched. New: `omo/omo.jsonc` (omo's own config: reflection sandbox off,
+  `categories.quick` → `zai/glm-5.3-flash`; no secrets) had never been backed
+  up — added. README version table 5.1.108 (senpi 2026.12.12) → 5.1.141
+  (senpi 2026.12.17-3).
+- `extra-skills/` ↔ `~/.agents/skills/`: union sync — pushed `okf-knowledge`
+  v0.2.0 live (it had only ever been installed on the other machine); pulled
+  the 8 skills that existed only live into the stash: `agents-sdk`, `cloudflare`,
+  `durable-objects`, `workers-best-practices`, `wrangler` (cloudflare/skills via
+  `npx skills`, 2026-08-06 — identical to the `pi/skills/` copies),
+  `generate-readme` (identical to `pi/skills/`), `merge-ready`, `security-audit`
+  (2026-11-09 — older lineage than the `vibe/skills/` copy and than upstream
+  HEAD; `npx skills`-managed, so left for `npx skills update`), and refreshed
+  `find-skills` (+`npx skills check` line). Now 11 skills, identical on both
+  sides. `~/.agents/.skill-lock.json` untouched.
 
 ## 2026-12-15
 

@@ -13,27 +13,28 @@ stored config to its destination and you're back at the known-good state.
 | Vibe CLI           | 3.2.3                             | agent this stack is edited with; binary at `~/.local/bin/vibe`                                                     |
 | pi coding agent    | 1.10.0                            | npm global `@earendil-works/pi-coding-agent` under nvm Node v24.16.0                                               |
 | oppi (HuggingFace) | 0.1.0 (git `0448f03`, 2026-11-30) | pi extension package loaded on demand with `pi -e git:github.com/huggingface/oppy`; nothing installed or persisted |
-| omo agent          | 5.1.108 (senpi 2026.12.12)        | pi-family CLI agent; bun global `omo-ai` under `~/.bun`                                                            |
-| OS              | Ubuntu 26.04.1 LTS (Wayland) | —                                                                    |
+| omo agent          | 5.1.141 (senpi 2026.12.17-3)      | pi-family CLI agent; bun global `omo-ai` under `~/.bun`                                                            |
+| OS                 | Ubuntu 26.04.1 LTS (Wayland)      | —                                                                                                                  |
 
 ## Stored configs and where they go
 
 Copy each file to its live location (`mkdir -p` the parent dir first):
 
-| Stored in repo                        | Destination                                       |
-| ------------------------------------- | ------------------------------------------------- |
-| `zellij/config.kdl`                   | `~/.config/zellij/config.kdl`                     |
-| `pi/settings.json`                    | `~/.pi/agent/settings.json`                       |
-| `pi/mcp-adapter.json`                 | `~/.pi/agent/mcp-adapter.json` (then `chmod 600`) |
-| `pi/extensions/`                      | `~/.pi/agent/extensions/`                         |
-| `pi/skills/`                          | `~/.pi/agent/skills/`                             |
-| `omo/settings.json`                   | `~/.omo/agent/settings.json`                      |
-| `omo/mcp-adapter.json`                | `~/.omo/agent/mcp-adapter.json` (`chmod 600`)     |
-| `omo/extensions/`                     | `~/.omo/agent/extensions/`                        |
-| `vibe/config.toml`                    | `~/.vibe/config.toml`                             |
-| `vibe/skills/`                        | `~/.vibe/skills/`                                 |
-| `extra-skills/`                       | `~/.agents/skills/` or project `.agents/skills/`  |
-| `bash/pane-title.sh`                  | append to `~/.bashrc`                             |
+| Stored in repo         | Destination                                       |
+| ---------------------- | ------------------------------------------------- |
+| `zellij/config.kdl`    | `~/.config/zellij/config.kdl`                     |
+| `pi/settings.json`     | `~/.pi/agent/settings.json`                       |
+| `pi/mcp-adapter.json`  | `~/.pi/agent/mcp-adapter.json` (then `chmod 600`) |
+| `pi/extensions/`       | `~/.pi/agent/extensions/`                         |
+| `pi/skills/`           | `~/.pi/agent/skills/`                             |
+| `omo/settings.json`    | `~/.omo/agent/settings.json`                      |
+| `omo/mcp-adapter.json` | `~/.omo/agent/mcp-adapter.json` (`chmod 600`)     |
+| `omo/extensions/`      | `~/.omo/agent/extensions/`                        |
+| `omo/omo.jsonc`        | `~/.omo/omo.jsonc`                                |
+| `vibe/config.toml`     | `~/.vibe/config.toml`                             |
+| `vibe/skills/`         | `~/.vibe/skills/`                                 |
+| `extra-skills/`        | `~/.agents/skills/` or project `.agents/skills/`  |
+| `bash/pane-title.sh`   | append to `~/.bashrc`                             |
 
 What each piece does:
 
@@ -85,6 +86,10 @@ What each piece does:
 - **`omo/extensions/`** — `herdr-agent-state.ts` (v9: Windows-path support),
   `tokenjuice.js`, `diff.js`, `files.js`, `prompt-url-widget.js`, `tps.js`
   (all vendored). The former `rtk.ts` was removed live and is no longer stored.
+- **`omo/omo.jsonc`** — omo's own config (read by the OMO extension bundled in
+  `omo-ai`): memory-reflection sandbox `off` (bwrap cannot create a user
+  namespace on this host), `categories.quick` → `zai/glm-5.3-flash` (repointed
+  from an out-of-credits OpenRouter), applied `_migrations`. No secrets.
 - **`vibe/config.toml`** — Vibe CLI config: active model `mistral-large-4-0`,
   `mistral` + `llamacpp` providers, 4 models, tool permission/allowlist rules,
   and 4 MCP servers (`pg-aiguide`, `cloudflare-docs`, `context7`, `lean-lsp`).
@@ -104,13 +109,21 @@ What each piece does:
   target no longer exists anywhere.
 - **`extra-skills/`** — agent-independent skills; mirrors the global
   `~/.agents/skills/` in both directions (newest version wins), so it is both the
-  backup of the global skills and the stash they are installed from. Now:
-  `find-skills` (vercel-labs/skills), `use-railway` 1.8.1 (identical copies also
-  live in `~/.claude/skills/` and `~/.codex/skills/`) and `okf-knowledge` v0.2.0
+  backup of the global skills and the stash they are installed from. Now 11
+  skills, identical on both sides: `agents-sdk`, `cloudflare`, `durable-objects`,
+  `workers-best-practices`, `wrangler` (cloudflare/skills via `npx skills`,
+  2026-08-06 — identical to the `pi/skills/` copies), `find-skills`
+  (vercel-labs/skills), `merge-ready` (every-app/open-seo), `security-audit`
+  (cloudflare/security-audit-skill, 2026-11-09 — an older lineage than the
+  `vibe/skills/` copy and than upstream), `generate-readme` (identical to
+  `pi/skills/`), `use-railway` 1.8.1 (identical copies also live in
+  `~/.claude/skills/` and `~/.codex/skills/`) and `okf-knowledge` v0.2.0
   (project-agnostic OKF knowledge-base skill: `SKILL.md` + `references/`,
   `templates/`, `scripts/`; identical to `pi/skills/okf-knowledge`). Copy into a
   project's `.agents/skills/` when needed. `~/.agents/.skill-lock.json` (the
-  `npx skills` lock) tracks only `find-skills` and is not backed up.
+  `npx skills` lock) tracks 15 skills — `merge-ready`, `find-skills`, the five
+  cloudflare ones, `security-audit` and seven long-gone open-seo ones — and is
+  not backed up; `use-railway` and `okf-knowledge` are not lock-managed.
 - **`bash/pane-title.sh`** — dynamic zellij pane titles: while a command runs the pane
   title shows the command, at the prompt it shows `user@host: cwd`. Zellij renders this
   in pane frames and collapsed/stacked pane lines. Precedence: manual rename
