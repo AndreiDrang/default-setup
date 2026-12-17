@@ -54,12 +54,13 @@
   "extensions": [
     "-builtin:mcp"
   ],
-  "hideThinkingBlock": true,
+  "hideThinkingBlock": false,
   "extensionChangelogVersions": {
     "{\"source\":\"npm:pi-mcp-adapter\",\"scope\":\"user\"}": "7.0.1",
     "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.90.0",
     "{\"source\":\"npm:@tmustier/pi-usage-extension\",\"scope\":\"user\"}": "0.10.2",
-    "{\"source\":\"npm:pi-lens\",\"scope\":\"user\"}": "4.6.1"
+    "{\"source\":\"npm:pi-lens\",\"scope\":\"user\"}": "4.6.2"
   },
-  "radiusIntroShown": true
+  "radiusIntroShown": true,
+  "cacheWarming": "idle"
 }

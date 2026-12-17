@@ -1,5 +1,21 @@
 # Changelog
 
+## 2026-12-18
+
+- `pi/settings.json`: re-copied from live `~/.pi/agent/settings.json` after
+  `pi update --all` — `pi-lens` 4.6.1 → 4.6.2 in `extensionChangelogVersions`,
+  `hideThinkingBlock` `true` → `false`, new `cacheWarming: "idle"` key.
+  `pi/extensions/` and `pi/mcp-adapter.json` verified unchanged vs live (the
+  latter identical after placeholder substitution) — not touched.
+- `pi/skills/`: union sync again — live was missing `generate-readme`,
+  `json-logging` and `supabase-postgres-best-practices` for the second time
+  (restored from the repo), while live `use-railway` had moved on to 1.8.1
+  (queryable changelog / `railway changelog` CLI commands, CLI source refs up
+  to v5.49.1) → pulled into the repo. Now 14 skills, identical on both sides.
+- `extra-skills/use-railway/`: 1.8.0 → 1.8.1 from live
+  `~/.agents/skills/use-railway` (the `~/.claude/skills/` and `~/.codex/skills/`
+  copies were already 1.8.1 live); identical to `pi/skills/use-railway` again.
+
 ## 2026-12-15
 
 - `pi/skills/`: synced as a union (newest wins) after live `~/.pi/agent/skills/`

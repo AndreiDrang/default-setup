@@ -55,7 +55,7 @@ What each piece does:
   `agents-sdk`, `cloudflare`, `cloudflare-worker-readme`, `durable-objects`,
   `generate-readme`, `json-logging`, `mcp-server-architecture`, `okf-knowledge`
   (v0.2.0), `python-docs-and-comments`, `supabase-postgres-best-practices`,
-  `tests-creation`, `use-railway` (1.8.0), `workers-best-practices`, `wrangler`
+  `tests-creation`, `use-railway` (1.8.1), `workers-best-practices`, `wrangler`
   (the Cloudflare/Railway ones originally gist-fetched; stored here so a restore
   doesn't depend on the gists). Kept identical to live by union syncs (see `log.md`).
 - **`omo/settings.json`** — omo theme `dark`, default provider
@@ -91,7 +91,7 @@ What each piece does:
 - **`extra-skills/`** — agent-independent skills; mirrors the global
   `~/.agents/skills/` in both directions (newest version wins), so it is both the
   backup of the global skills and the stash they are installed from. Now:
-  `find-skills` (vercel-labs/skills), `use-railway` 1.8.0 (identical copies also
+  `find-skills` (vercel-labs/skills), `use-railway` 1.8.1 (identical copies also
   live in `~/.claude/skills/` and `~/.codex/skills/`) and `okf-knowledge` v0.2.0
   (project-agnostic OKF knowledge-base skill: `SKILL.md` + `references/`,
   `templates/`, `scripts/`; identical to `pi/skills/okf-knowledge`). Copy into a
