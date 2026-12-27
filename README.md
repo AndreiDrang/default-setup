@@ -10,8 +10,8 @@ stored config to its destination and you're back at the known-good state.
 | ------------------ | --------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
 | Zellij             | 0.46.1                            | terminal emulator + multiplexer in one (`zellij terminal`)                                                         |
 | Bash               | 5.3.9                             | stock + dynamic pane-title block (OSC 0)                                                                           |
-| Vibe CLI           | 3.2.3                             | agent this stack is edited with; binary at `~/.local/bin/vibe`                                                     |
-| pi coding agent    | 1.10.0                            | npm global `@earendil-works/pi-coding-agent` under nvm Node v24.16.0                                               |
+| Vibe CLI           | 3.2.9                             | agent this stack is edited with; binary at `~/.local/bin/vibe`                                                     |
+| pi coding agent    | 1.12.0                            | npm global `@earendil-works/pi-coding-agent` under nvm Node v24.16.0                                               |
 | oppi (HuggingFace) | 0.1.0 (git `0448f03`, 2026-11-30) | pi extension package loaded on demand with `pi -e git:github.com/huggingface/oppy`; nothing installed or persisted |
 | omo agent          | 5.1.141 (senpi 2026.12.17-3)      | pi-family CLI agent; bun global `omo-ai` under `~/.bun`                                                            |
 | OS                 | Ubuntu 26.04.1 LTS (Wayland)      | —                                                                                                                  |
@@ -56,7 +56,7 @@ What each piece does:
 - **`pi/skills/`** — all 14 skills vendored from `~/.pi/agent/skills/`:
   `agents-sdk`, `cloudflare`, `cloudflare-worker-readme`, `durable-objects`,
   `generate-readme`, `json-logging`, `mcp-server-architecture`, `okf-knowledge`
-  (v0.2.0), `python-docs-and-comments`, `supabase-postgres-best-practices`,
+  (v0.3.0), `python-docs-and-comments`, `supabase-postgres-best-practices`,
   `tests-creation`, `use-railway` (1.8.1), `workers-best-practices`, `wrangler`
   (the Cloudflare/Railway ones originally gist-fetched; stored here so a restore
   doesn't depend on the gists). Kept identical to live by union syncs (see `log.md`).
@@ -90,13 +90,14 @@ What each piece does:
   `omo-ai`): memory-reflection sandbox `off` (bwrap cannot create a user
   namespace on this host), `categories.quick` → `zai/glm-5.3-flash` (repointed
   from an out-of-credits OpenRouter), applied `_migrations`. No secrets.
-- **`vibe/config.toml`** — Vibe CLI config: active model `mistral-large-4-0`,
-  `mistral` + `llamacpp` providers, 4 models, tool permission/allowlist rules,
-  and 4 MCP servers (`pg-aiguide`, `cloudflare-docs`, `context7`, `lean-lsp`).
+- **`vibe/config.toml`** — Vibe CLI config: active model `mistral-5-0-flash`,
+  `mistral` + `llamacpp` providers, 6 models, tool permission/allowlist rules,
+  and 5 MCP servers (`pg-aiguide`, `cloudflare-docs`, `context7`, `lean-lsp`,
+  `playwright`).
   **Sanitized**: `CONTEXT7_API_KEY` appears only as `<YOUR_CONTEXT7_KEY>` —
   fill it after restore. The old `opencode-ai`/`opencode-studio-server`
   bash-allowlist entries were removed together with opencode itself.
-- **`vibe/skills/`** — all 28 skills vendored from `~/.vibe/skills/`: the 26-skill
+- **`vibe/skills/`** — all 29 skills vendored from `~/.vibe/skills/`: the 26-skill
   Cloudflare registry set (refreshed 2026-12-08: `agents-sdk`, `artifacts`, `basin`,
   `cf-cli`, `cloudflare`, `cloudflare-app-bootstrap`, `cloudflare-email-service`,
   `cloudflare-one`, `cloudflare-one-migrations`, `durable-objects`, `flagship`,
@@ -105,7 +106,8 @@ What each piece does:
   `sandbox-sdk`, `sandbox-stable`, `turnstile-spin`, `web-perf`,
   `workers-best-practices`, `workers-development`, `workers-profiling`, `wrangler`)
   plus `commit` and `security-audit`, which the registry no longer ships (kept
-  re-installed live from this copy). The old `kami` symlink was dropped — its
+  re-installed live from this copy), and `okf-knowledge` v0.3.0 (identical to
+  `pi/skills/okf-knowledge`). The old `kami` symlink was dropped — its
   target no longer exists anywhere.
 - **`extra-skills/`** — agent-independent skills; mirrors the global
   `~/.agents/skills/` in both directions (newest version wins), so it is both the
@@ -117,9 +119,10 @@ What each piece does:
   (cloudflare/security-audit-skill, 2026-11-09 — an older lineage than the
   `vibe/skills/` copy and than upstream), `generate-readme` (identical to
   `pi/skills/`), `use-railway` 1.8.1 (identical copies also live in
-  `~/.claude/skills/` and `~/.codex/skills/`) and `okf-knowledge` v0.2.0
+  `~/.claude/skills/` and `~/.codex/skills/`) and `okf-knowledge` v0.3.0
   (project-agnostic OKF knowledge-base skill: `SKILL.md` + `references/`,
-  `templates/`, `scripts/`; identical to `pi/skills/okf-knowledge`). Copy into a
+  `templates/`, `scripts/` incl. a pinned upstream validator in
+  `scripts/vendor/`; identical to `pi/skills/okf-knowledge`). Copy into a
   project's `.agents/skills/` when needed. `~/.agents/.skill-lock.json` (the
   `npx skills` lock) tracks 15 skills — `merge-ready`, `find-skills`, the five
   cloudflare ones, `security-audit` and seven long-gone open-seo ones — and is

@@ -1,5 +1,34 @@
 # Changelog
 
+## 2026-12-28
+
+- `pi/skills/okf-knowledge/` and `extra-skills/okf-knowledge/`: v0.2.0 → v0.3.0
+  (targets OKF 0.3), mirrored from
+  `~/Documents/Prog/RedPandaDev/tbel/.agents/skills/okf-knowledge/` (without
+  `__pycache__`). Updated `SKILL.md`, references, templates and scripts; new
+  `references/frontmatter.md`, `scripts/ruff.toml` and `scripts/vendor/` (the
+  upstream `okf-generate` `validate.py` pinned at
+  `dfef2d1`, sha256-verified by `okf_validate.py`). Both copies identical again.
+- `okf-knowledge` v0.3.0 installed live: `~/.pi/agent/skills/` and
+  `~/.agents/skills/` (also loaded by pi) upgraded from v0.2.0,
+  `~/.vibe/skills/` got it for the first time. New `vibe/skills/okf-knowledge/`
+  backs up the vibe copy (now 29 skills). All copies identical.
+- `pi/settings.json`: re-copied from live after pi 1.10.0 → 1.12.0 —
+  `lastChangelogVersion` 1.12.0, `extensionChangelogVersions` bumped
+  (`pi-subagents` 0.91.0, `pi-usage-extension` 0.11.0, `pi-lens` 4.9.0).
+  `pi/extensions/`, `pi/skills/` and `pi/mcp-adapter.json` (after placeholder
+  substitution) verified identical to live. README version table: pi 1.12.0.
+- `vibe/config.toml`: re-synced from live (vibe 3.2.3 → 3.2.9) and
+  re-sanitized (`<YOUR_CONTEXT7_KEY>`) — active model `mistral-large-4-0` →
+  new `mistral-5-0-flash` (`thinking = "max"`, 6 models now), new `playwright`
+  stdio MCP server (`npx -y @playwright/mcp@latest`, 5 servers now).
+- `vibe/skills/` → live `~/.vibe/skills/`: this machine had only the
+  2026-08-06 copies of `agents-sdk`, `cloudflare`, `durable-objects`,
+  `workers-best-practices`, `wrangler` and none of the other 2026-12-08
+  registry skills → pushed all 29 from the repo (repo newer); removed the
+  dangling live `kami` symlink (target gone, already dropped from the repo).
+  Live and repo identical.
+
 ## 2026-12-18
 
 - `pi/settings.json`: re-copied from live `~/.pi/agent/settings.json` after
