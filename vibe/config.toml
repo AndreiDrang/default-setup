@@ -1,4 +1,4 @@
-active_model = "mistral-large-4-0"
+active_model = "mistral-5-0-flash"
 vim_keybindings = false
 disable_welcome_banner_animation = false
 displayed_workdir = ""
@@ -83,6 +83,11 @@ thinking = "high"
 [[models]]
 thinking = "high"
 alias = "mistral-large-4-0"
+auto_compact_threshold = 500000
+
+[[models]]
+thinking = "max"
+alias = "mistral-5-0-flash"
 auto_compact_threshold = 500000
 
 [project_context]
@@ -309,3 +314,12 @@ args = [
     "lean-lsp-mcp",
 ]
 tool_timeout_sec = 600
+
+[[mcp_servers]]
+name = "playwright"
+transport = "stdio"
+command = "npx"
+args = [
+    "-y",
+    "@playwright/mcp@latest",
+]
