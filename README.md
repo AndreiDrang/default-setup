@@ -61,6 +61,8 @@ What each piece does:
   `tests-creation`, `use-railway` (1.8.1), `workers-best-practices`, `wrangler`
   (the Cloudflare/Railway ones originally gist-fetched; stored here so a restore
   doesn't depend on the gists). Kept identical to live by union syncs (see `log.md`).
+  The `commit` skill is not here: pi loads it from the global
+  `~/.agents/skills/` (see `extra-skills/`).
 - **oppi** — HuggingFace's `@huggingface/oppi`: a single pi extension
   (`extension/oppi.ts`) that replaces pi's four tools (`bash`, `read`, `edit`,
   `write`) and its system prompt with versions reworked from Harness
@@ -98,7 +100,7 @@ What each piece does:
   **Sanitized**: `CONTEXT7_API_KEY` appears only as `<YOUR_CONTEXT7_KEY>` —
   fill it after restore. The old `opencode-ai`/`opencode-studio-server`
   bash-allowlist entries were removed together with opencode itself.
-- **`vibe/skills/`** — all 29 skills vendored from `~/.vibe/skills/`: the 26-skill
+- **`vibe/skills/`** — all 28 skills vendored from `~/.vibe/skills/`: the 26-skill
   Cloudflare registry set (refreshed 2026-12-08: `agents-sdk`, `artifacts`, `basin`,
   `cf-cli`, `cloudflare`, `cloudflare-app-bootstrap`, `cloudflare-email-service`,
   `cloudflare-one`, `cloudflare-one-migrations`, `durable-objects`, `flagship`,
@@ -106,14 +108,23 @@ What each piece does:
   `programmable-flow-protection`, `sandbox-migrate-to-next`, `sandbox-next`,
   `sandbox-sdk`, `sandbox-stable`, `turnstile-spin`, `web-perf`,
   `workers-best-practices`, `workers-development`, `workers-profiling`, `wrangler`)
-  plus `commit` and `security-audit`, which the registry no longer ships (kept
-  re-installed live from this copy), and `okf-knowledge` v0.3.0 (identical to
+  plus `security-audit`, which the registry no longer ships (kept re-installed
+  live from this copy) and `okf-knowledge` v0.3.0 (identical to
   `pi/skills/okf-knowledge`). The old `kami` symlink was dropped — its
-  target no longer exists anywhere.
+  target no longer exists anywhere. `commit` is not here: vibe loads it from
+  the global `~/.agents/skills/` (see `extra-skills/`).
 - **`extra-skills/`** — agent-independent skills; mirrors the global
   `~/.agents/skills/` in both directions (newest version wins), so it is both the
-  backup of the global skills and the stash they are installed from. Now 11
-  skills, identical on both sides: `agents-sdk`, `cloudflare`, `durable-objects`,
+  backup of the global skills and the stash they are installed from. Now 12
+  skills, identical on both sides: `commit` (the single copy of the commit
+  skill — pi and vibe both load `~/.agents/skills/`; replaces the old
+  `/commit-changes` prompt and the monolithic vibe skill: structured local
+  Conventional Commits, no push, three modes only — all, `include <paths>`,
+  `exclude <paths>` — no co-author trailers, modular layout: `scripts/`
+  (`prepare.sh`, `commit_group.sh`, `check_sensitive.sh`, `lib.sh`) enforce
+  the branch, staging, path-boundary and secret checks; `references/` and
+  `templates/` hold the classification, planning and message rules),
+  `agents-sdk`, `cloudflare`, `durable-objects`,
   `workers-best-practices`, `wrangler` (cloudflare/skills via `npx skills`,
   2026-08-06 — identical to the `pi/skills/` copies), `find-skills`
   (vercel-labs/skills), `merge-ready` (every-app/open-seo), `security-audit`
@@ -127,7 +138,8 @@ What each piece does:
   project's `.agents/skills/` when needed. `~/.agents/.skill-lock.json` (the
   `npx skills` lock) tracks 15 skills — `merge-ready`, `find-skills`, the five
   cloudflare ones, `security-audit` and seven long-gone open-seo ones — and is
-  not backed up; `use-railway` and `okf-knowledge` are not lock-managed.
+  not backed up; `use-railway`, `okf-knowledge` and `commit` are not
+  lock-managed.
 - **`bash/pane-title.sh`** — dynamic zellij pane titles: while a command runs the pane
   title shows the command, at the prompt it shows `user@host: cwd`. Zellij renders this
   in pane frames and collapsed/stacked pane lines. Precedence: manual rename
@@ -140,6 +152,11 @@ all secrets. `oppi` stores no config either — the `-e` clone under
 `~/.pi/agent/tmp/extensions/` is a cache and is never synced.
 omo's skills are all gist-fetched now (re-fetch them from
 <https://gist.github.com/AndreiDrang>; pi skills are stored in `pi/skills/`).
+The one exception is `~/.omo/agent/skills/commit`: still the old monolithic
+commit skill (flags, co-author trailer
+`Co-authored-by: sisyphus-dev-ai <sisyphus-dev-ai@users.noreply.github.com>`),
+not backed up; the current skill is `extra-skills/commit`. The commit prompts
+(`commit-changes.md`) were removed from pi and omo in favour of these skills.
 omo's `models-store.json` (successor of the old `models.json`) is a
 self-refreshing model-catalog cache and is not backed up.
 Also never backed up

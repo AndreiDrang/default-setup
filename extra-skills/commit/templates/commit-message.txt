@@ -1,0 +1,13 @@
+<type>(<scope>): <subject>
+
+Why:
+* <reason>
+
+What:
+* <change>
+
+Changes:
+* <file>: <description>
+
+Stats:
+* {{STATS}}
