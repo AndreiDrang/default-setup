@@ -8,7 +8,7 @@ stored config to its destination and you're back at the known-good state.
 
 | Component          | Version                           | Notes                                                                                                              |
 | ------------------ | --------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| Zellij             | 0.46.1                            | terminal emulator + multiplexer in one (`zellij terminal`)                                                         |
+| Zellij             | 0.46.2                            | terminal emulator + multiplexer in one (`zellij terminal`)                                                         |
 | Bash               | 5.3.9                             | stock + dynamic pane-title block (OSC 0)                                                                           |
 | Vibe CLI           | 3.2.9                             | agent this stack is edited with; binary at `~/.local/bin/vibe`                                                     |
 | pi coding agent    | 1.12.0                            | npm global `@earendil-works/pi-coding-agent` under nvm Node v24.16.0                                               |
@@ -39,7 +39,8 @@ Copy each file to its live location (`mkdir -p` the parent dir first):
 What each piece does:
 
 - **`config.kdl`** — keybinds, options, `default_mode "locked"`,
-  `session_name "main"`, `theme_dark "kanagawa"` / `theme_light "catppuccin-latte"`.
+  `session_name "main"`, `show_startup_tips false`,
+  `theme_dark "kanagawa"` / `theme_light "catppuccin-latte"`.
   Zellij's own terminal window (`zellij terminal`; launcher installed with
   `zellij setup --install-desktop-entry`) opens straight into the `main` session,
   so no separate terminal emulator is needed.
