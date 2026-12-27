@@ -22,9 +22,10 @@ import re
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-
-from _okf_common import DATE_SECTION_RE  # noqa: E402
+# Defined here rather than imported from _okf_common so this script runs on a
+# plain Python without PyYAML — pruning must not gain a dependency. Keep in
+# sync with _okf_common.DATE_SECTION_RE.
+DATE_SECTION_RE = re.compile(r"^## (\d{4}-\d{2}-\d{2})\s*$")
 
 CUTOFF_RE = re.compile(r"Entries older than \d{4}-\d{2}-\d{2} are pruned")
 HEADER_NOTE = (
@@ -36,9 +37,7 @@ HEADER_NOTE = (
 
 def prune(lines: list[str], max_lines: int, log_rel: str) -> tuple[list[str], list[str], str | None]:
     """Return (new_lines, pruned_section_dates, new_cutoff_date)."""
-    section_starts = [
-        i for i, line in enumerate(lines) if DATE_SECTION_RE.match(line)
-    ]
+    section_starts = [i for i, line in enumerate(lines) if DATE_SECTION_RE.match(line)]
     if len(lines) <= max_lines or len(section_starts) <= 1:
         return lines, [], None
     # Keep the NEWEST sections: find the largest K (>= 1, so the newest
@@ -80,7 +79,9 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--log", type=Path, required=True, help="path to log.md")
     parser.add_argument("--max-lines", type=int, default=1000)
-    parser.add_argument("--repo-root", type=Path, default=Path("."), help="used to print the git hint path relative to the repo")
+    parser.add_argument(
+        "--repo-root", type=Path, default=Path("."), help="used to print the git hint path relative to the repo"
+    )
     parser.add_argument("--dry-run", action="store_true", help="print what would be pruned without writing")
     args = parser.parse_args()
 

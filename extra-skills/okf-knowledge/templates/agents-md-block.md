@@ -18,6 +18,6 @@ Update rules:
 ## Open Knowledge Format (OKF)
 
 - Before changing a documented domain, read `<bundle>/index.md` and its relevant concepts. Update the bundle for material changes to rules, workflows, APIs, schemas, boundaries or operational playbooks.
-- For bundle edits use the `okf-knowledge` skill: preserve concept IDs and validate citations, links, indexes and the change log.
+- For bundle edits use the `okf-knowledge` skill: preserve concept IDs and validate sources, links, indexes and the change log.
 
 <!-- okf-knowledge:end -->

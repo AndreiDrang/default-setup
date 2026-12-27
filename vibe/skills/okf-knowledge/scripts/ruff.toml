@@ -1,0 +1,30 @@
+# Local ruff configuration for the okf-knowledge scripts.
+#
+# Ruff picks the nearest configuration file for each file it checks, so this
+# file governs the skill's scripts when linting or formatting sweeps beyond
+# `src/` (the repository's `make lint` target only covers `src/`). The settings
+# mirror the repository root pyproject.toml so results stay identical.
+#
+# `vendor/` is excluded because it holds a byte-for-byte copy of the upstream
+# okf-generate validator; any ruff rewrite would break the recorded sha256.
+# See vendor/UPSTREAM.md before touching that directory.
+
+line-length = 120
+target-version = "py314"
+exclude = ["vendor"]
+# Also honour `exclude` when a file is passed to ruff directly, so that even
+# `ruff format vendor/validate.py` refuses to touch the pinned copy.
+force-exclude = true
+
+[lint]
+select = ["F", "E", "W", "I"]
+ignore = ["E501", "E712", "F821"]
+
+[lint.per-file-ignores]
+"__init__.py" = ["F401"]
+
+[lint.pydocstyle]
+convention = "google"
+
+[format]
+docstring-code-format = true
