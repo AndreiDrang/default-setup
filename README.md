@@ -54,15 +54,15 @@ What each piece does:
   each provider (`~/.pi/agent/auth.json` is never backed up).
 - **`extensions/`** — `herdr-agent-state.ts`, `tokenjuice.js`, `rtk.ts` (rewrites bash
   commands through `rtk` for token savings) — all vendored.
-- **`pi/skills/`** — all 14 skills vendored from `~/.pi/agent/skills/`:
+- **`pi/skills/`** — all 13 skills vendored from `~/.pi/agent/skills/`:
   `agents-sdk`, `cloudflare`, `cloudflare-worker-readme`, `durable-objects`,
-  `generate-readme`, `json-logging`, `mcp-server-architecture`, `okf-knowledge`
-  (v0.3.0), `python-docs-and-comments`, `supabase-postgres-best-practices`,
+  `generate-readme`, `json-logging`, `mcp-server-architecture`,
+  `python-docs-and-comments`, `supabase-postgres-best-practices`,
   `tests-creation`, `use-railway` (1.8.1), `workers-best-practices`, `wrangler`
   (the Cloudflare/Railway ones originally gist-fetched; stored here so a restore
   doesn't depend on the gists). Kept identical to live by union syncs (see `log.md`).
-  The `commit` skill is not here: pi loads it from the global
-  `~/.agents/skills/` (see `extra-skills/`).
+  The `commit` and `okf-knowledge` skills are not here: pi loads them from
+  the global `~/.agents/skills/` (see `extra-skills/`).
 - **oppi** — HuggingFace's `@huggingface/oppi`: a single pi extension
   (`extension/oppi.ts`) that replaces pi's four tools (`bash`, `read`, `edit`,
   `write`) and its system prompt with versions reworked from Harness
@@ -100,7 +100,7 @@ What each piece does:
   **Sanitized**: `CONTEXT7_API_KEY` appears only as `<YOUR_CONTEXT7_KEY>` —
   fill it after restore. The old `opencode-ai`/`opencode-studio-server`
   bash-allowlist entries were removed together with opencode itself.
-- **`vibe/skills/`** — all 28 skills vendored from `~/.vibe/skills/`: the 26-skill
+- **`vibe/skills/`** — all 27 skills vendored from `~/.vibe/skills/`: the 26-skill
   Cloudflare registry set (refreshed 2026-12-08: `agents-sdk`, `artifacts`, `basin`,
   `cf-cli`, `cloudflare`, `cloudflare-app-bootstrap`, `cloudflare-email-service`,
   `cloudflare-one`, `cloudflare-one-migrations`, `durable-objects`, `flagship`,
@@ -109,10 +109,10 @@ What each piece does:
   `sandbox-sdk`, `sandbox-stable`, `turnstile-spin`, `web-perf`,
   `workers-best-practices`, `workers-development`, `workers-profiling`, `wrangler`)
   plus `security-audit`, which the registry no longer ships (kept re-installed
-  live from this copy) and `okf-knowledge` v0.3.0 (identical to
-  `pi/skills/okf-knowledge`). The old `kami` symlink was dropped — its
-  target no longer exists anywhere. `commit` is not here: vibe loads it from
-  the global `~/.agents/skills/` (see `extra-skills/`).
+  live from this copy). The old `kami` symlink was dropped — its
+  target no longer exists anywhere. `commit` and `okf-knowledge` are not
+  here: vibe loads them from the global `~/.agents/skills/` (see
+  `extra-skills/`).
 - **`extra-skills/`** — agent-independent skills; mirrors the global
   `~/.agents/skills/` in both directions (newest version wins), so it is both the
   backup of the global skills and the stash they are installed from. Now 12
@@ -134,7 +134,7 @@ What each piece does:
   `~/.claude/skills/` and `~/.codex/skills/`) and `okf-knowledge` v0.3.0
   (project-agnostic OKF knowledge-base skill: `SKILL.md` + `references/`,
   `templates/`, `scripts/` incl. a pinned upstream validator in
-  `scripts/vendor/`; identical to `pi/skills/okf-knowledge`). Copy into a
+  `scripts/vendor/`; the single copy — pi and vibe load it from here). Copy into a
   project's `.agents/skills/` when needed. `~/.agents/.skill-lock.json` (the
   `npx skills` lock) tracks 15 skills — `merge-ready`, `find-skills`, the five
   cloudflare ones, `security-audit` and seven long-gone open-seo ones — and is

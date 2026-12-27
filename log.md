@@ -2,6 +2,11 @@
 
 ## 2026-12-28
 
+- Dedup `okf-knowledge`: removed from `pi/skills/`, `vibe/skills/` and live
+  `~/.pi/agent/skills/`, `~/.vibe/skills/` (all identical to the global copy).
+  pi and vibe load `~/.agents/skills/`, so `extra-skills/okf-knowledge` /
+  `~/.agents/skills/okf-knowledge` (v0.3.0) is the only copy. pi/skills now
+  13, vibe/skills 27.
 - `extra-skills/commit/` (new; live `~/.agents/skills/commit`): the single,
   global copy of the commit skill — pi and vibe both load `~/.agents/skills/`
   (vibe: `GLOBAL_AGENTS_SKILLS_DIR`). Replaces the `/commit-changes` prompt
