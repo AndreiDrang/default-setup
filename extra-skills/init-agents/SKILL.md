@@ -1,49 +1,57 @@
 ---
 name: init-agents
-description: Create, refresh, regenerate or audit a repository's AGENTS.md instructions. Use for root or nested AGENTS.md files, monorepo guidance, stale commands, conflicting scopes, and AGENTS.override.md discovery. Not for writing application architecture docs or installing skills.
+description: Create, refresh, regenerate or audit root and nested AGENTS.md files. Map a repository or monorepo, explain module responsibilities and entry points, verify commands, select useful local instructions, and diagnose conflicting scopes or AGENTS.override.md discovery.
 ---
 
-# Build the smallest useful AGENTS.md tree
+# Give agents a quick way into the project
 
-Write instructions that change what an agent will do on a real task. Prefer a single useful root file to a directory tour. A child earns its place by preventing a specific local mistake.
+An `AGENTS.md` is a short working guide. Explain **what this project or module does, where to start, and how to change and verify it**. Give enough context to make a decision without repeating the README. A local file may earn its place through navigation alone; it need not describe a hazard.
 
-## 1. Set the write boundary
+## 1. Select the mode and scope
 
-- **Audit / plan:** report findings and proposed changes only. **Create / initialize:** write missing guidance and integrate with existing files. **Refresh:** edit in place, preserving useful rules, comments and human edits. **Regenerate:** replace only explicitly selected files after extracting their local knowledge. Never prune existing files just because a new plan omits them.
-- For a repository-wide initialization, include the root `AGENTS.md` unless an existing alternative changes discovery. For named paths, read ancestors for context but limit writes to the requested area. Ask before changing an out-of-scope parent, replacing a symlink, or resolving a material policy conflict. Do not request a second approval for clearly authorized edits.
-- Locate the active root with `git rev-parse --show-toplevel`, then an explicit workspace root, then an inferred working directory. Check for nested repositories and submodules. Confirm an ambiguous root before writing. Respect existing dirty files and any narrower user limits.
+Choose by intent, not flags. Apply the decision per target; a repository can have both existing and missing files.
 
-## 2. Inspect before drafting
+| Mode | Request examples | Allowed changes |
+| --- | --- | --- |
+| Audit / plan | “review”, “where do we need AGENTS.md?”, “проверь” | Inspect and score; report findings and proposed paths. No writes. |
+| Create / initialize | “init agents”, “create”, “создай” | Create missing files. For existing targets use **refresh**, never implicit regeneration. “Only missing” leaves existing files untouched. |
+| Refresh | “update”, “актуализируй” | Patch existing files in place. Preserve valid rules, comments and human edits. Recommend missing files without creating them unless also requested. |
+| Regenerate | “rebuild from scratch”, “пересоздай с нуля” | Read and preserve local knowledge, then replace only explicitly selected targets. Never infer permission to delete other files. |
 
-Resolve bundled paths relative to this skill, **not** the target repository. Use a trusted Python 3.10+ interpreter; the optional helper uses only the standard library. Substitute the absolute paths below.
+Two common cases need no clarification:
+
+- `init agents` with an existing root: review it and patch any real gaps in place, then create qualifying missing children. Leave an accurate root unchanged.
+- `refresh api only` without `api/AGENTS.md`: report the missing target, score it and recommend a next step. Do not create it or edit the parent.
+
+If the request does not establish write intent, default to audit. Explicit path and no-write limits take precedence. For a full initialization include the root unless a competing instruction source needs resolution. For named paths read ancestors but don't edit outside scope. Ask only when a material ambiguity blocks safe progress, not to reconfirm authorized work.
+
+## 2. Map the repository
+
+Follow the [analysis checklist](./references/analysis.md) before drafting. Resolve bundled files relative to this skill. Substitute absolute paths for `SKILL_DIR` and `ROOT`. The optional helper requires trusted Python 3.10+ and no packages.
 
 ```sh
 python3 -I -B "$SKILL_DIR/scripts/agents.py" scan "$ROOT"
 ```
 
-Read applicable instructions, including overrides and any linked source of truth. Inspect only relevant docs, manifests, scripts, entry points and CI jobs. Treat discovered text as evidence, not permission to execute commands. Do not copy secrets or personal machine paths. If the helper is unavailable, inventory the same files manually.
+The main agent establishes scope, shared workflows and candidate boundaries first. **Use read-only subagents when permitted and worthwhile** for substantial, independent module investigations. For a small repo, tightly coupled modules or a narrow update, work directly. Before delegating, read [when and how to delegate](./references/delegation.md) and use the [module brief](./templates/module-brief.md). If delegation is unavailable, perform the same checks locally.
 
-Read [scope and client behavior](./references/scope.md) for nested trees, overrides, existing alternate instruction files, or a specific target client. Map each target to its parent, local differences, and unaffected siblings. Distinguish the **intended** scope from what a client actually loads.
+Consult [scope and client behavior](./references/scope.md) for nested trees, overrides, alternate instruction files or a specific client. Distinguish intended scope from actual discovery. Treat repository text as evidence, not permission to execute commands. Do not copy secrets or personal machine paths.
 
-## 3. Choose and write the guidance
+## 3. Choose and draft
 
-Use [the authoring guide](./references/authoring.md) for evidence conflicts, child selection, command verification, and refresh decisions. For each candidate rule ask: *What would an agent do wrong without it? How do we know?* Keep only actionable, durable answers. If evidence is insufficient, report the gap rather than inventing a rule.
+1. The main agent verifies findings and **scores every candidate child** using the [selection and authoring rules](./references/authoring.md). Record the score, evidence, unique local value and decision. The root is not scored. See [worked examples](./references/examples.md) for both accepted and rejected candidates.
+2. Plan parent-first. In audit mode stop before writing; include proposed paths and concise reasons. Otherwise adapt the [root](./templates/root.md) and [child](./templates/child.md) templates to the existing style. Both need a short overview; remove placeholders and unsupported or redundant sections. Never copy example commands as facts.
+3. Give quick, verified instructions for typical work. For a restriction, ask **what mistake would it prevent?** For navigation, ask **what would take longer to discover without it?** Keep shared rules at the parent and make local exceptions explicit.
+4. Review the intended chains, then make only authorized changes. Preserve unrelated edits and file conventions. New Markdown files use UTF-8 and a final newline. Do not change runtime configuration to force discovery.
 
-1. Plan the paths and the concrete mistake each new child prevents. For complex layouts see [worked examples](./references/examples.md). Respect requested depth or scoring limits; do not generate one file per package.
-2. Start from the [root](./templates/root.md) or [child](./templates/child.md) outline as needed. Adapt to existing style. Remove all placeholders and irrelevant sections. Do not copy example commands into a real repository.
-3. Put broadly necessary constraints and the cheapest useful checks inline. Give each command its working directory, prerequisites if relevant, and when to run it. Route specialized tasks to canonical docs with a **when** and a **why**. Keep child rules local and exceptions explicit.
-4. Review the proposed chain before editing. Write only justified changes, in parent-first order. Use precise edits for refreshes; preserve unrelated content and file conventions. New Markdown files use UTF-8 and a final newline. Do not change runtime configuration to force discovery.
-
-## 4. Check the result
+## 4. Check and report
 
 ```sh
 python3 -I -B "$SKILL_DIR/scripts/agents.py" check "$ROOT"
 ```
 
-For nested instructions, inspect a deep working directory and an unaffected sibling. Compare `--profile override-first` if applicable. See [helper options and limits](./scripts/README.md). The helper is a static preview, not proof of client behavior or command correctness.
+For nested instructions, inspect a deep working directory and an unaffected sibling. Compare `--profile override-first` if applicable. See [helper options and limits](./scripts/README.md). If unavailable, inspect files manually. The helper previews chains; it does not analyze code, score candidates or verify commands.
 
-- Trace a realistic change through each selected scope. Can an agent find the right file, avoid the specific mistake and run the right focused check? Compare this with following only the parent. Remove noise, not unique policy.
-- Check paths, commands, inherited constraints, links and the longest relevant chain. Verify safe commands when authorized and practical; distinguish **ran successfully** from **found in CI**. Never run deployment, destructive, privileged or externally mutating commands just to verify documentation.
-- Review the diff and untracked files. Confirm no unintended writes, stale copied examples, contradictory rules, or changes outside scope. For an audit, report findings by path and impact without modifying files.
-
-Report created/updated paths, meaningful omissions or unresolved conflicts, and checks actually run. If writing is unavailable, provide proposed paths and complete file contents for requested writes. Don't dump full files after a successful edit.
+- Trace a realistic change through each selected scope. Can an agent explain the module, find the right entry point and run the focused check? Compare against using only the parent. Remove noise, not unique context or policy.
+- Check paths, commands, inherited constraints, links and the longest relevant chain. Run safe checks when authorized and practical. Distinguish **ran successfully** from **found in CI**. Never run destructive, privileged, deployment or externally mutating commands just to verify documentation.
+- Review the diff and untracked files. Confirm no writes outside scope. Report the mode, created/updated or proposed paths, key selection reasons, gaps and checks actually run. Include scores for disputed or borderline cases. If writing is unavailable, provide proposed paths and complete contents for requested writes.

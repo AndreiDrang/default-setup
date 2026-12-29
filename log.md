@@ -8,6 +8,9 @@
 - Rebuilt `extra-skills/init-agents/` as a short workflow with separate
   authoring and client guidance, root/child templates, examples and a tested
   read-only inspector to check instruction scope before and after edits.
+- Clarified `init-agents` modes, required short project/module overviews and
+  restored candidate scoring so navigation can justify a local guide. Added
+  an analysis checklist and optional read-only scouts for independent modules.
 
 ## 2026-12-28
 
