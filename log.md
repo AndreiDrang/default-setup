@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-29
+
+- Converted the pi prompt templates for Copilot instructions, AGENTS.md,
+  architecture, and design into four global skills in `extra-skills/`; removed
+  the pi prompt directory in favor of skills.
+- Rebuilt `extra-skills/init-agents/` as a short workflow with separate
+  authoring and client guidance, root/child templates, examples and a tested
+  read-only inspector to check instruction scope before and after edits.
+
 ## 2026-12-28
 
 - Dedup `okf-knowledge`: removed from `pi/skills/`, `vibe/skills/` and live

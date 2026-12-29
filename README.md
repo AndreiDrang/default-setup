@@ -177,13 +177,14 @@ skill folder, so shared skills live there only once.
 
 | Repo folder     | Live folder           | Used by  | Skills |
 | --------------- | --------------------- | -------- | ------ |
-| `extra-skills/` | `~/.agents/skills/`   | pi, vibe | 12     |
+| `extra-skills/` | `~/.agents/skills/`   | pi, vibe | 16     |
 | `pi/skills/`    | `~/.pi/agent/skills/` | pi       | 13     |
 | `vibe/skills/`  | `~/.vibe/skills/`     | vibe     | 27     |
 
-- **Global (`extra-skills/`)** — `commit`, `okf-knowledge`, `agents-sdk`,
-  `cloudflare`, `durable-objects`, `find-skills`, `generate-readme`,
-  `merge-ready`, `security-audit`, `use-railway` (1.8.1),
+- **Global (`extra-skills/`)** — `agents-sdk`, `cloudflare`, `commit`,
+  `copilot-instructions`, `durable-objects`, `find-skills`, `generate-readme`,
+  `init-agents`, `init-architecture`, `init-design`, `merge-ready`,
+  `okf-knowledge`, `security-audit`, `use-railway` (1.8.1),
   `workers-best-practices`, `wrangler`.
 - **pi (`pi/skills/`)** — `agents-sdk`, `cloudflare`,
   `cloudflare-worker-readme`, `durable-objects`, `generate-readme`,
@@ -207,6 +208,8 @@ Highlights:
   branch, staging and secret checks; no co-author trailers.
 - **`okf-knowledge`** (v0.3.0) — builds and maintains Open Knowledge Format
   bundles; ships a pinned upstream validator in `scripts/vendor/`.
+- **`copilot-instructions`, `init-agents`, `init-architecture`, `init-design`**
+  — global skills converted from the corresponding pi prompt templates.
 - Copy any `extra-skills/` skill into a project's `.agents/skills/` to use it
   per project.
 
