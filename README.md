@@ -127,12 +127,14 @@ zellij --version && vibe --version && pi --version && omo --version
 
 ### pi
 
-- **`settings.json`** — theme `dark`, default model `zai/glm-5.4` with thinking
-  `high`, enabled packages, subagent model overrides.
-- **`mcp-adapter.json`** — 12 MCP servers (`cloudflare-docs`, `codegraph`,
-  `context7`, `fff`, `highcharts`, `lighthouse`, `pg-aiguide`, `playwright`,
-  `radius`, `railway`, `web-search-prime`, `zread`), most with
-  `lifecycle: "lazy"`. Placeholders: see step 3.
+- **`settings.json`** — theme `dark`, default model `anthropic/claude-sonnet-5-6` with
+  thinking `high`, enabled packages, subagent model overrides.
+- **`mcp-adapter.json`** — 17 MCP servers (`cloudflare-docs`, `codedeebee`,
+  `codegraph`, `context7`, `fff`, `gritr-keepa`, `gritr-parser`,
+  `gritr-skills`, `highcharts`, `lighthouse`, `osgrep`, `pg-aiguide`,
+  `playwright`, `radius`, `railway`, `web-search-prime`, `zread`) plus a
+  `claude-code` import, most with `lifecycle: "lazy"`. Placeholders: see
+  step 3.
 - **`extensions/`** — `herdr-agent-state.ts`, `tokenjuice.js`, `rtk.ts`
   (routes bash commands through `rtk` to save tokens).
 - **`skills/`** — 13 skills, see [Skills](#skills).
@@ -177,15 +179,14 @@ skill folder, so shared skills live there only once.
 
 | Repo folder     | Live folder           | Used by  | Skills |
 | --------------- | --------------------- | -------- | ------ |
-| `extra-skills/` | `~/.agents/skills/`   | pi, vibe | 16     |
+| `extra-skills/` | `~/.agents/skills/`   | pi, vibe | 15     |
 | `pi/skills/`    | `~/.pi/agent/skills/` | pi       | 13     |
 | `vibe/skills/`  | `~/.vibe/skills/`     | vibe     | 27     |
 
 - **Global (`extra-skills/`)** — `agents-sdk`, `cloudflare`, `commit`,
   `copilot-instructions`, `durable-objects`, `find-skills`, `generate-readme`,
-  `init-agents`, `init-architecture`, `init-design`, `merge-ready`,
-  `okf-knowledge`, `security-audit`, `use-railway` (1.8.1),
-  `workers-best-practices`, `wrangler`.
+  `init-agents`, `init-architecture`, `init-design`, `okf-knowledge`,
+  `security-audit`, `use-railway` (1.8.1), `workers-best-practices`, `wrangler`.
 - **pi (`pi/skills/`)** — `agents-sdk`, `cloudflare`,
   `cloudflare-worker-readme`, `durable-objects`, `generate-readme`,
   `json-logging`, `mcp-server-architecture`, `python-docs-and-comments`,
@@ -215,12 +216,12 @@ Highlights:
 - Copy any `extra-skills/` skill into a project's `.agents/skills/` to use it
   per project.
 
-Notes for syncing: the five Cloudflare skills, `find-skills`, `merge-ready`
-and `security-audit` in `~/.agents/skills/` are managed by `npx skills`
-(lock file `~/.agents/.skill-lock.json`, not backed up) — update them with
-`npx skills update`, never by hand. `commit`, `okf-knowledge` and
-`use-railway` are not lock-managed. Identical copies of `use-railway` also live
-in `~/.claude/skills/` and `~/.codex/skills/`.
+Notes for syncing: only `find-skills` in `~/.agents/skills/` is managed by
+`npx skills` (lock file `~/.agents/.skill-lock.json`, not backed up) — update
+it with `npx skills update`, never by hand. Every other skill there (the five
+Cloudflare ones, `commit`, `okf-knowledge`, `security-audit`, `use-railway`,
+etc.) is an untracked copy. Identical copies of `use-railway` also live in
+`~/.claude/skills/` and `~/.codex/skills/`.
 
 ## Not backed up
 

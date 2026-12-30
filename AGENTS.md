@@ -36,10 +36,11 @@ When live configs have changed and the backup must catch up:
      `~/.claude/skills/` and `~/.codex/skills/` may hold identical copies): sync
      bidirectionally as a union — pull live-only skills into the stash, push
      stash-only skills (e.g. `okf-knowledge`) live, newest version wins. Never
-     hand-edit `~/.agents/.skill-lock.json` (managed by `npx skills`); refresh
-     the skills it manages (the five cloudflare ones, `find-skills`,
-     `merge-ready`, `security-audit`) with `npx skills update`, never by hand,
-     then re-sync.
+     hand-edit `~/.agents/.skill-lock.json` (managed by `npx skills`); on this
+     machine only `find-skills` is tracked in it — refresh that with
+     `npx skills update`, never by hand, then re-sync. All other skills in
+     `~/.agents/skills/` (including the five Cloudflare ones and
+     `security-audit`) are untracked copies.
    - oppi (HuggingFace `@huggingface/oppi`, run as
      `pi -e git:github.com/huggingface/oppy`) has no config to sync: pi fetches
      it on demand and caches the clone under `~/.pi/agent/tmp/extensions/` — a
