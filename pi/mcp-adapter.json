@@ -1,4 +1,7 @@
 {
+  "imports": [
+    "claude-code"
+  ],
   "settings": {
     "toolPrefix": "server",
     "idleTimeout": 10,
@@ -86,6 +89,33 @@
         "provider": "radius"
       },
       "lifecycle": "lazy"
+    },
+    "codedeebee": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "codedeebee",
+        "mcp"
+      ],
+      "lifecycle": "lazy"
+    },
+    "osgrep": {
+      "command": "osgrep",
+      "args": [
+        "mcp"
+      ],
+      "lifecycle": "lazy"
+    },
+    "gritr-keepa": {
+      "url": "https://mcp.gritr.app/keepa/mcp"
+    },
+    "gritr-parser": {
+      "url": "https://mcp.gritr.app/parser/mcp"
+    },
+    "gritr-skills": {
+      "url": "https://mcp.gritr.app/skills/mcp",
+      "directTools": true,
+      "exposeResources": false
     }
   }
 }

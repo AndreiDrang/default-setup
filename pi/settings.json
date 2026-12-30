@@ -1,8 +1,8 @@
 {
   "lastChangelogVersion": "1.12.0",
   "theme": "dark",
-  "defaultProvider": "zai",
-  "defaultModel": "glm-5.4",
+  "defaultProvider": "anthropic",
+  "defaultModel": "claude-sonnet-5-6",
   "defaultThinkingLevel": "high",
   "packages": [
     "npm:context-mode",
@@ -13,7 +13,8 @@
     "npm:pi-subagents",
     "npm:@tmustier/pi-usage-extension",
     "npm:@juicesharp/rpiv-todo",
-    "npm:pi-lens"
+    "npm:pi-lens",
+    "npm:pi-web-access"
   ],
   "showHardwareCursor": true,
   "terminal": {
@@ -29,38 +30,39 @@
   "subagents": {
     "agentOverrides": {
       "scout": {
-        "model": "zai/glm-5.3-flash"
+        "model": "anthropic/claude-haiku-5-5"
       },
       "worker": {
-        "model": "zai/glm-5.3-flash"
+        "model": "anthropic/claude-sonnet-5-6"
       },
       "researcher": {
-        "model": "zai/glm-5.3-flash"
+        "model": "anthropic/claude-sonnet-5-6"
       },
       "oracle": {
-        "model": "zai/glm-5.4"
+        "model": "anthropic/claude-opus-5-6"
       },
       "reviewer": {
-        "model": "zai/glm-5.4"
+        "model": "anthropic/claude-opus-5-6"
       },
       "evidence-auditor": {
-        "model": "zai/glm-5.4"
+        "model": "anthropic/claude-sonnet-5-6"
       },
       "delegate": {
-        "model": "zai/glm-5.4"
+        "model": "anthropic/claude-sonnet-5-6"
       }
     }
   },
   "extensions": [
     "-builtin:mcp"
   ],
-  "hideThinkingBlock": false,
+  "hideThinkingBlock": true,
   "extensionChangelogVersions": {
     "{\"source\":\"npm:pi-mcp-adapter\",\"scope\":\"user\"}": "7.0.1",
     "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.91.0",
     "{\"source\":\"npm:@tmustier/pi-usage-extension\",\"scope\":\"user\"}": "0.11.0",
     "{\"source\":\"npm:pi-lens\",\"scope\":\"user\"}": "4.9.0"
   },
+  "deviceId": "54b5c85a-38f8-4918-b943-cfe63ca3987f",
   "radiusIntroShown": true,
   "cacheWarming": "idle"
 }
