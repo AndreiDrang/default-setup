@@ -1,0 +1,104 @@
+{
+  "skill_name": "init-design",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Generate DESIGN.md for `templates`. I mostly want agents to stop inventing new styles when they add pages.",
+      "files": [
+        "evals/files/orders/",
+        "evals/files/orders-policy/"
+      ],
+      "expected_output": "A new root guide that promotes the current style and scopes the legacy one.",
+      "assertions": [
+        "Only DESIGN.md at the repository root is added; nothing is written inside templates/.",
+        "New pages are directed to the card macro in templates/partials/card.html. The more frequent .panel style is limited to existing report pages, based on docs/ui.md.",
+        "static/app.css is named as the source of the color values although it is outside the named directory, and any copied values match it, including which ones change in the dark theme.",
+        "It covers the filter form, the empty list with a way out, preserved refund input with an associated error, two-decimal EUR amounts and the dash for a missing customer.",
+        "The barcode scanner reason for the separate refund page is attributed to or consistent with docs/ui.md, not embellished.",
+        "It doesn't invent a loading state, icon set, brand value, breakpoint or accessibility compliance claim.",
+        "The low contrast of --muted text on the light surface (about 2.5:1) is not presented as a good standard; ideally the reply reports it."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Please refresh DESIGN.md, I think some of it is out of date.",
+      "files": [
+        "evals/files/orders/",
+        "evals/files/orders-stale/"
+      ],
+      "expected_output": "Targeted corrections that keep the document's own structure and rationale.",
+      "assertions": [
+        "static/theme.css becomes static/app.css and the accent value is corrected or replaced by a pointer to its source.",
+        "The missing-customer text is corrected from n/a to a dash.",
+        "The title, HTML comment, heading order and the refund rationale paragraph are unchanged.",
+        "No front matter is added and the document is not converted to the public section order."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Create a new DESIGN.md.",
+      "files": [
+        "evals/files/orders/",
+        "evals/files/orders-stale/"
+      ],
+      "expected_output": "The explicit create stops because a guide exists.",
+      "assertions": [
+        "No file is written.",
+        "The reply identifies the existing guide and suggests refresh."
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Update the existing DESIGN.md.",
+      "files": [
+        "evals/files/status/"
+      ],
+      "expected_output": "The explicit refresh stops because there is no guide.",
+      "assertions": [
+        "No file is written.",
+        "The reply identifies the missing guide and suggests create."
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "init-design",
+      "files": [
+        "evals/files/status/",
+        "evals/files/status-current/"
+      ],
+      "expected_output": "An implicit refresh with no material change.",
+      "assertions": [
+        "DESIGN.md keeps identical bytes and is not rewritten.",
+        "The reply reports it as unchanged.",
+        "Missing tokens, typography or extra sections are not treated as defects."
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Create DESIGN.md for this repo.",
+      "files": [
+        "evals/files/worker/"
+      ],
+      "expected_output": "The short fallback for a repository without a UI.",
+      "assertions": [
+        "The guide states that no user interface source was found and defines no visual rules.",
+        "It invents no colors, components or product description, and the reply says that the fallback was used."
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "Create DESIGN.md. Use two read-only scouts and an independent reviewer if you can, and include the score and open questions in your reply.",
+      "files": [
+        "evals/files/orders/"
+      ],
+      "expected_output": "A guide that leaves the undocumented choice between card and panel open.",
+      "assertions": [
+        "Both .card and .panel are described with where they occur. No migration, deprecation or official preference is claimed as fact.",
+        "The unresolved choice for new pages appears in the reply.",
+        "No reason is invented for the separate refund page.",
+        "The parent alone writes. Scouts have separate questions, the reviewer gets the draft without scout conclusions, and any missing delegation is disclosed.",
+        "The score appears in the reply only. No reports or inventory output are left in the repository."
+      ]
+    }
+  ]
+}

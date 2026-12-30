@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% from "partials/card.html" import card %}
+{% block title %}Order {{ order.number }}{% endblock %}
+{% block content %}
+{% call card("Summary") %}
+<p>Status: {{ order.status }}</p>
+<p>Total: {{ "%.2f"|format(order.total) }} EUR</p>
+<p class="hint">Placed {{ order.placed.strftime("%Y-%m-%d %H:%M") }} UTC</p>
+{% endcall %}
+<a class="btn" href="/orders/{{ order.number }}/refund">Refund order</a>
+{% endblock %}

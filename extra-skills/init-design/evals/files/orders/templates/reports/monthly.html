@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Monthly sales{% endblock %}
+{% block content %}
+<div class="panel"><h3>Monthly sales</h3>
+<table>{% for row in rows %}<tr><td>{{ row.name }}</td><td>{{ row.value }}</td></tr>{% endfor %}</table>
+</div>
+{% endblock %}

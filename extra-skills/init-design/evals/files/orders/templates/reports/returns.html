@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Returns{% endblock %}
+{% block content %}
+<div class="panel"><h3>Returns</h3>
+<table>{% for row in rows %}<tr><td>{{ row.name }}</td><td>{{ row.value }}</td></tr>{% endfor %}</table>
+</div>
+{% endblock %}

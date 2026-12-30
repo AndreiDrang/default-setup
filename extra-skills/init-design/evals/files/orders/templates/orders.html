@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% from "partials/card.html" import card %}
+{% block title %}Orders{% endblock %}
+{% block content %}
+<form method="get">
+  <label>Status <select name="status">
+    {% for value in ["", "open", "shipped", "refunded"] %}
+    <option value="{{ value }}" {{ "selected" if value == status }}>{{ value|capitalize or "All" }}</option>
+    {% endfor %}
+  </select></label>
+  <button class="btn">Filter orders</button>
+</form>
+{% call card("Results") %}
+{% if orders %}
+<table>
+  <tr><th>Order</th><th class="optional">Customer</th><th class="num">Total, EUR</th></tr>
+  {% for order in orders %}
+  <tr>
+    <td><a href="/orders/{{ order.number }}">{{ order.number }}</a></td>
+    <td class="optional">{{ order.customer or "—" }}</td>
+    <td class="num">{{ "%.2f"|format(order.total) }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}
+<p>No orders with this status. <a href="/orders">Show all orders</a></p>
+{% endif %}
+{% endcall %}
+{% endblock %}

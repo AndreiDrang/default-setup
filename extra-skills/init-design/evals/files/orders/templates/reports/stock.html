@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Stock levels{% endblock %}
+{% block content %}
+<div class="panel"><h3>Stock levels</h3>
+<table>{% for row in rows %}<tr><td>{{ row.name }}</td><td>{{ row.value }}</td></tr>{% endfor %}</table>
+</div>
+{% endblock %}

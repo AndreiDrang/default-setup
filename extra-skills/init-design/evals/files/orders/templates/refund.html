@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% from "partials/card.html" import card %}
+{% block title %}Refund order {{ order.number }}{% endblock %}
+{% block content %}
+{% call card("Refund") %}
+<form method="post">
+  <label for="amount">Amount, EUR</label>
+  <input id="amount" name="amount" inputmode="decimal" value="{{ form.amount or '' }}"
+    {% if errors.amount %}aria-invalid="true" aria-describedby="amount-error"{% endif %}>
+  {% if errors.amount %}<p class="error" id="amount-error">Error: {{ errors.amount }}</p>{% endif %}
+  <button class="btn btn-danger">Refund order</button>
+  <a class="btn" href="/orders/{{ order.number }}">Keep order</a>
+</form>
+{% endcall %}
+{% endblock %}
