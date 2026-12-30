@@ -26,6 +26,25 @@
 - Added two read-only helpers to `init-design`: an inventory of declared versus
   used styles and reused templates, and a checker for structure, paths, token
   references and contrast.
+- Removed `merge-ready` from the repo stash
+  (`extra-skills/merge-ready/SKILL.md`, the directory held only that file) and
+  from live `~/.agents/skills/merge-ready/`. `npx skills list -g` showed the
+  skill is untracked (the lock file tracks only `find-skills`), so both copies
+  were deleted directly; `~/.agents/.skill-lock.json` untouched (md5 verified).
+  Backup of the live copy: `/tmp/merge-ready-backup`. README.md and AGENTS.md
+  notes on lock-managed skills corrected to match.
+- `pi/settings.json`: re-copied from live — default provider/model now
+  `anthropic` / `claude-sonnet-5-6` (was `zai` / `glm-5.4`), all subagent
+  overrides moved to anthropic models, `hideThinkingBlock` `false` → `true`,
+  added package `npm:pi-web-access`, new `deviceId` key. pi still 1.12.0, so
+  the README version table needed no bump.
+- `pi/mcp-adapter.json`: re-synced from live with secrets re-sanitized
+  (`Bearer <YOUR_ZAI_API_TOKEN>`, `<YOUR_CONTEXT7_KEY>`) — new top-level
+  `imports: ["claude-code"]`; new servers `codedeebee`, `osgrep`,
+  `gritr-keepa`, `gritr-parser`, `gritr-skills` (now 17 servers).
+  `pi/extensions/` and `pi/skills/` verified identical to live — untouched.
+- `README.md` prose updated to match (pi default model, MCP server list and
+  count, `extra-skills` skill count and list).
 
 ## 2026-12-29
 
