@@ -16,6 +16,16 @@
 - Added stack-specific tracing, a Python and optional JS/TS AST import graph,
   LSP verification guidance, a structural Markdown checker and helper tests.
   Distinguish missing wiring from evidence of delivery or failure.
+- Split the 698-line `extra-skills/init-design/SKILL.md` into a short workflow
+  with references, templates, evals and tests, like the other `init-*` skills.
+  It now has separate `create` and `refresh` operations: an existing `DESIGN.md`
+  is patched instead of overwritten, so human rationale survives.
+- New `DESIGN.md` files follow the section order of the public DESIGN.md format
+  (alpha). Design tokens are optional and must name their source file. Fixed
+  length and item quotas were removed.
+- Added two read-only helpers to `init-design`: an inventory of declared versus
+  used styles and reused templates, and a checker for structure, paths, token
+  references and contrast.
 
 ## 2026-12-29
 

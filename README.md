@@ -209,7 +209,9 @@ Highlights:
 - **`okf-knowledge`** (v0.3.0) — builds and maintains Open Knowledge Format
   bundles; ships a pinned upstream validator in `scripts/vendor/`.
 - **`copilot-instructions`, `init-agents`, `init-architecture`, `init-design`**
-  — global skills converted from the corresponding pi prompt templates.
+  — global skills converted from the corresponding pi prompt templates. The
+  three `init-*` skills are bundles with references, templates and tested
+  read-only Python helpers.
 - Copy any `extra-skills/` skill into a project's `.agents/skills/` to use it
   per project.
 
