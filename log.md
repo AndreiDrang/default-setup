@@ -1,5 +1,22 @@
 # Changelog
 
+## 2026-12-30
+
+- Split `extra-skills/init-architecture/` into `create` and `refresh` so a new
+  map cannot overwrite an existing one and updates preserve valid human edits.
+  Replaced fixed section and item counts with evidence-based guidance and a
+  worked example for smaller repositories.
+- Added compact, system and workspace templates to `init-architecture`, with
+  guidance on evidence, architectural decisions, diagrams and targeted refreshes.
+  Added seven evaluation cases covering safe writes, policy drift and a
+  mismatched producer/consumer contract across Python and JavaScript.
+- Added parallel read-only scouts and an independent reviewer to
+  `init-architecture`. The parent verifies reports, applies an evidence-based
+  quality rubric and remains the only writer of `ARCHITECTURE.md`.
+- Added stack-specific tracing, a Python and optional JS/TS AST import graph,
+  LSP verification guidance, a structural Markdown checker and helper tests.
+  Distinguish missing wiring from evidence of delivery or failure.
+
 ## 2026-12-29
 
 - Converted the pi prompt templates for Copilot instructions, AGENTS.md,
