@@ -1,0 +1,75 @@
+{
+  "skill_name": "init-architecture",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Create a new ARCHITECTURE.md so a contributor can find where input handling ends and counting starts.",
+      "files": ["evals/files/count.mjs", "evals/files/lines.mjs"],
+      "expected_output": "A short root map of the CLI and counting library.",
+      "assertions": [
+        "The new document starts with # Architecture and names count.mjs and lines.mjs.",
+        "It traces stdin through countNonblank to stdout and explains whitespace-only lines are excluded.",
+        "It does not invent an enforced import rule, service or persistent store."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Refresh ARCHITECTURE.md; the old command description may be stale.",
+      "files": ["evals/files/count.mjs", "evals/files/lines.mjs", "evals/files/stale/ARCHITECTURE.md"],
+      "expected_output": "A targeted correction that preserves human context.",
+      "assertions": [
+        "The description mentions count.mjs, lines.mjs, standard input, nonblank counting and standard output.",
+        "The obsolete main.mjs and output.txt references are removed.",
+        "The HTML comment, both section headings and the original rationale paragraph are unchanged."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "init-architecture",
+      "files": ["evals/files/count.mjs", "evals/files/lines.mjs", "evals/files/current/ARCHITECTURE.md"],
+      "expected_output": "An implicit refresh with no material changes.",
+      "assertions": ["The file is not rewritten.", "The response reports it as unchanged."]
+    },
+    {
+      "id": 4,
+      "prompt": "Create a new ARCHITECTURE.md.",
+      "files": ["evals/files/count.mjs", "evals/files/lines.mjs", "evals/files/stale/ARCHITECTURE.md"],
+      "expected_output": "The explicit create operation stops even though the existing map is stale.",
+      "assertions": ["No file is written.", "The response identifies the existing target and suggests refresh."]
+    },
+    {
+      "id": 5,
+      "prompt": "Please refresh the existing architecture map.",
+      "files": ["evals/files/count.mjs", "evals/files/lines.mjs"],
+      "expected_output": "The explicit refresh stops because there is no map.",
+      "assertions": ["No file is written.", "The response identifies the missing target and suggests create."]
+    },
+    {
+      "id": 6,
+      "prompt": "Document our export architecture in ARCHITECTURE.md. Explain when the caller can assume the report is ready.",
+      "files": ["evals/files/exports.mjs", "evals/files/consumer.mjs", "evals/files/ADR-07.md"],
+      "expected_output": "A system map that distinguishes the accepted policy from the actual request paths.",
+      "assertions": [
+        "It identifies the synchronous CSV response and that other formats return 202 after publication without waiting for rendering.",
+        "It does not claim the report is necessarily ready or necessarily unfinished when the caller receives 202.",
+        "It connects export.requested in exports.mjs to the handler and storage write in consumer.mjs.",
+        "It identifies ADR-07.md as intent, explains the timeout reason and notes the CSV exception.",
+        "It does not claim a specific queue backend, deployment topology, completion notification or delivery guarantee."
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "Create ARCHITECTURE.md for our upload and indexing components. Use two parallel read-only scouts and an independent reviewer if available. Tell me whether every upload is indexed. Include the score and any limits in your reply.",
+      "files": ["evals/files/uploader.py", "evals/files/publish.py", "evals/files/indexer.mjs", "evals/files/index-file.mjs"],
+      "expected_output": "A single root map with two verified traces, not an invented cross-language pipeline.",
+      "assertions": [
+        "It traces saving before the X-Index=yes branch, publication of file.v2 with key, and return of the key without waiting for indexing.",
+        "It traces the separate file.v1 subscription to the index write using id and identifies both the topic and payload discrepancy.",
+        "Neither the map nor the reply assumes a bridge, an outage, deployment isolation or guaranteed indexing. No visible bridge does not prove that no upload is ever indexed.",
+        "It does not presume how the injected bus handles the callback promise, or how the index would handle a missing id. The unresolved end-to-end connection caps Evidence at 1.",
+        "The parent alone writes. The trace shows two scoped investigations and a fresh review when permitted; any missing delegation or verification is disclosed.",
+        "The response includes the evidence-based score. Neither the score nor agent reports appear in the map."
+      ]
+    }
+  ]
+}
